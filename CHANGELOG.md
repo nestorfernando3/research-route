@@ -10,23 +10,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- **Interactive startup pace selector (`SKILL.md`):** choose at session start between *Step-by-step (user leads)*, *Guided pilot (skill leads, 3 high-value checkpoints)*, and *Autonomous draft* (runs end-to-end with explicit `[PLACEHOLDER: ...]` tags and `DRAFT — PENDING HUMAN REVIEW` status, never fabricating authors, affiliations, ORCIDs, grants, or approvals).
+- **Interactive startup pace selector (`skills/research-route/SKILL.md`):** choose at session start between *Step-by-step (user leads)*, *Guided pilot (skill leads, 3 high-value checkpoints)*, and *Autonomous draft* (runs end-to-end with explicit `[PLACEHOLDER: ...]` tags and `DRAFT — PENDING HUMAN REVIEW` status, never fabricating authors, affiliations, ORCIDs, grants, or approvals).
 - **Minimal 5-file workspace initializer (`check.py init`):** creates `BRIEF.md`, `VENUE.json`, `SOURCES.md`, `library.bib`, and `manuscript/paper.md` (with optional `analysis/`, `REFEREE.md`, and `release/`), replacing ~115 governance files. Refuses to initialize inside the skill directory or into non-empty directories.
-- **Zero-dependency scientific & editorial linter and exporter (`research-route/scripts/check.py`, 885 LOC, Python stdlib only):**
+- **Zero-dependency scientific & editorial linter and exporter (`skills/research-route/scripts/check.py`, 885 LOC, Python stdlib only):**
   - **Live venue compliance (`VENUE.json`)** on `.md`, `.docx`, and `.tex`: all-inclusive vs. body-only word caps, minimum word warnings, Spanish/English abstract caps, keyword min/max counts and title-overlap rules, forbidden section numbering, bibliography size vs. journal median, and double-blind DOCX `docProps/core.xml` metadata and body ORCID leak checks.
   - **Direct manuscript-level source access gate:** blocks `abstract_only` sources used as `core_interlocutor`, cited with page/section locators, or cited alongside verbatim quotations.
   - **Scholarly consistency & hygiene checks:** anachronistic citation detector (event year > cited publication year), section cross-reference checker (catches off-by-one numbering), clean Chicago Markdown footnote handling (`[^1]:`), and internal pipeline leak detection (`BRIEF.md`, `VENUE.json`, `check.py`, `route.py`, script filenames).
   - **Identity & placeholder hygiene:** ISO 7064 Mod 11-2 ORCID checksum validation, explicit block of the Josiah Carberry test ORCID (`0000-0002-1825-0097`) and reserved `.example` email domains, and clean separation of `--mode draft` (honest placeholders logged as `INFO`) vs. `--mode submission` (every unresolved `[PLACEHOLDER]` and `[BLOCKED]` tag fails as `ERROR`).
   - **Optional `--live` online verification:** checks DOIs against Crossref and DataCite, flags Crossref retraction notices unless marked as adverse controls, checks ORCID existence on `pub.orcid.org`, and detects 404 repository URLs (GitHub/GitLab/OSF).
   - **Built-in `export` command (`pandoc` wrapper):** compiles `.docx` and `.tex` with `--citeproc` and copies `library.bib`, with `--blind` stripping YAML `author`, `<!-- BEGIN DISCLOSURES -->` blocks, and disclosure/acknowledgment sections while scrubbing DOCX `docProps/core.xml` metadata (`creator`, `lastModifiedBy`, `description`, `subject`).
-- **Genre-adaptive substantive checks (`research-route/references/substantive-checks.md`):** concise discipline-aware checklists for conceptual/humanities, empirical/mixed-methods, modeling/simulation/benchmark, and literature-review manuscripts, loaded only when relevant.
-- **Clean-room adversarial referee protocol (`research-route/references/clean-room-referee.md`):** fresh, isolated subagent audit with zero conversation history requiring live literature-gap verification, one real empirical/code/query stress test when applicable, argument/register scrutiny, and live journal desk-reject verification.
+- **Genre-adaptive substantive checks (`skills/research-route/references/substantive-checks.md`):** concise discipline-aware checklists for conceptual/humanities, empirical/mixed-methods, modeling/simulation/benchmark, and literature-review manuscripts, loaded only when relevant.
+- **Clean-room adversarial referee protocol (`skills/research-route/references/clean-room-referee.md`):** fresh, isolated subagent audit with zero conversation history requiring live literature-gap verification, one real empirical/code/query stress test when applicable, argument/register scrutiny, and live journal desk-reject verification.
+- **`skills.sh` CLI packaging (`skills/research-route/`):** reorganized the skill directory under `skills/research-route/` with `name: research-route` and `metadata.version: "3.0.0"` for one-command installation via `npx skills add nestorfernando3/research-route`.
 - **Real-paper regression test suite (`tests/test_check_v3.py`):** 8 automated tests reproducing concrete peer-review failure patterns from QSS, RES, *Synthese*, and RIS, plus workspace isolation, draft/submission placeholder modes, blinded DOCX metadata scrubbing, and CLI entrypoints.
 
 ### Changed
 
-- Streamlined `research-route/SKILL.md` (~950 words) and `research-route/agents/openai.yaml` for the V3 workflow and `$research-route-v3` invocation.
-- Updated CI (`.github/workflows/test.yml`) to validate `tests/test_check_v3.py` and `check.py --help` on Python 3.11.
+- Streamlined `skills/research-route/SKILL.md` (~950 words) and `skills/research-route/agents/openai.yaml` for the V3 workflow and `$research-route` invocation.
+- Updated CI (`.github/workflows/test.yml`) to validate `tests/test_check_v3.py` and `skills/research-route/scripts/check.py --help` on Python 3.11.
 - Promoted Research Route V3 to the `main` default branch. V2 Slim remains archived on branch `codex/research-route-slim` and tag `v2.1.0`.
 
 ### Removed

@@ -12,9 +12,10 @@ Built directly from forensic referee audits of four full-length manuscripts acro
 
 - **~6–8 project files instead of ~115:** replaces `work-items/`, POSIX lockfiles, 30–40 half-empty source cards, 10 verbose venue essays, and dual `ROUTE.md`/`HANDOFF.md` state with `BRIEF.md`, `VENUE.json`, `SOURCES.md`, `library.bib`, `manuscript/paper.md`, `REFEREE.md`, and `release/`.
 - **Interactive pace selector at startup:** every new project lets you choose your rhythm right away — *Step-by-step (user leads)*, *Guided pilot (skill leads with 3 high-value checkpoints)*, or *Autonomous draft* (runs end-to-end with explicit `[PLACEHOLDER: ...]` tags and `DRAFT — PENDING HUMAN REVIEW` status, never inventing fake authors, ORCIDs, grants, or approvals).
-- **Zero-dependency scientific linter & exporter (`scripts/check.py`):** pure standard-library Python (885 LOC vs. V2's 2,815-line `route.py`). Validates live `VENUE.json` compliance (word caps, abstract caps, keyword count & title overlap, section numbering, bibliography depth, double-blind XML scrubbing), closes the `abstract_only` core-interlocutor loophole, catches anachronistic citations, validates ORCID ISO 7064 check digits (blocking invalid IDs and Josiah Carberry), checks section cross-references and Chicago footnotes cleanly, supports optional `--live` DOI/retraction/ORCID/repo checks, and exports blinded `.docx`/`.tex` via `pandoc`.
-- **Genre-adaptive substantive checks (`references/substantive-checks.md`):** loads only the short checklist matching what the paper actually does (conceptual/humanities, empirical/mixed-methods, modeling/simulation/benchmark, or literature review).
-- **Real clean-room adversarial referee (`references/clean-room-referee.md`):** replaces same-context simulated reviews with a fresh, isolated subagent that checks missing canonical literature live, runs one real empirical/code/query stress test when applicable, and audits live journal desk-reject rules.
+- **Zero-dependency scientific linter & exporter (`skills/research-route/scripts/check.py`):** pure standard-library Python (885 LOC vs. V2's 2,815-line `route.py`). Validates live `VENUE.json` compliance (word caps, abstract caps, keyword count & title overlap, section numbering, bibliography depth, double-blind XML scrubbing), closes the `abstract_only` core-interlocutor loophole, catches anachronistic citations, validates ORCID ISO 7064 check digits (blocking invalid IDs and Josiah Carberry), checks section cross-references and Chicago footnotes cleanly, supports optional `--live` DOI/retraction/ORCID/repo checks, and exports blinded `.docx`/`.tex` via `pandoc`.
+- **Genre-adaptive substantive checks (`skills/research-route/references/substantive-checks.md`):** loads only the short checklist matching what the paper actually does (conceptual/humanities, empirical/mixed-methods, modeling/simulation/benchmark, or literature review).
+- **Real clean-room adversarial referee (`skills/research-route/references/clean-room-referee.md`):** replaces same-context simulated reviews with a fresh, isolated subagent that checks missing canonical literature live, runs one real empirical/code/query stress test when applicable, and audits live journal desk-reject rules.
+- **One-command `skills.sh` discovery:** packaged under `skills/research-route/` so it installs directly with `npx skills add nestorfernando3/research-route`.
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete version history from v1.0.0 through v3.0.0. V2 Slim remains archived on branch `codex/research-route-slim` and tag `v2.1.0`.
 
@@ -37,15 +38,15 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete version history from v1.0.0 th
 
 ```bash
 # 1. Initialize a new project outside the skill folder
-python3 research-route/scripts/check.py init /path/to/my-paper \
+python3 skills/research-route/scripts/check.py init /path/to/my-paper \
   --title "Working Title" --language es --mode guided --venue "Target Journal"
 
 # 2. Run the scientific & editorial linter (add --live for DOI/retraction/ORCID/URL checks)
-python3 research-route/scripts/check.py audit /path/to/my-paper --mode draft --live
+python3 skills/research-route/scripts/check.py audit /path/to/my-paper --mode draft --live
 
 # 3. Export clean blinded DOCX/TeX (requires pandoc) and audit the compiled DOCX
-python3 research-route/scripts/check.py export /path/to/my-paper --blind --to docx,tex
-python3 research-route/scripts/check.py audit /path/to/my-paper --artifact release/manuscript.docx --mode submission
+python3 skills/research-route/scripts/check.py export /path/to/my-paper --blind --to docx,tex
+python3 skills/research-route/scripts/check.py audit /path/to/my-paper --artifact release/manuscript.docx --mode submission
 ```
 
 ## Requirements
@@ -55,61 +56,69 @@ python3 research-route/scripts/check.py audit /path/to/my-paper --artifact relea
 
 ## Installation
 
-Clone the repository once into a stable local folder, then symlink the full `research-route/` directory into the skill path for each agent harness you use.
+### Quick Install (`skills.sh` CLI)
+
+```bash
+npx skills add nestorfernando3/research-route
+```
+
+### Manual Clone & Symlink
+
+Clone the repository once into a stable local folder, then symlink the full `skills/research-route/` directory into the skill path for each agent harness you use.
 
 ```bash
 mkdir -p ~/.local/share
-git clone https://github.com/nestorfernando3/research-route.git ~/.local/share/research-route-v3
+git clone https://github.com/nestorfernando3/research-route.git ~/.local/share/research-route
 ```
 
-### Universal (`~/.agents/skills`) & Antigravity
+#### Universal (`~/.agents/skills`) & Antigravity
 
 ```bash
 mkdir -p ~/.agents/skills ~/.gemini/config/skills
-if [ ! -e ~/.agents/skills/research-route-v3 ] && [ ! -L ~/.agents/skills/research-route-v3 ]; then
-  ln -s ~/.local/share/research-route-v3/research-route ~/.agents/skills/research-route-v3
+if [ ! -e ~/.agents/skills/research-route ] && [ ! -L ~/.agents/skills/research-route ]; then
+  ln -s ~/.local/share/research-route/skills/research-route ~/.agents/skills/research-route
 fi
-if [ ! -e ~/.gemini/config/skills/research-route-v3 ] && [ ! -L ~/.gemini/config/skills/research-route-v3 ]; then
-  ln -s ~/.agents/skills/research-route-v3 ~/.gemini/config/skills/research-route-v3
+if [ ! -e ~/.gemini/config/skills/research-route ] && [ ! -L ~/.gemini/config/skills/research-route ]; then
+  ln -s ~/.agents/skills/research-route ~/.gemini/config/skills/research-route
 fi
 ```
 
-### Claude Code
+#### Claude Code
 
 ```bash
 mkdir -p ~/.claude/skills
-if [ ! -e ~/.claude/skills/research-route-v3 ] && [ ! -L ~/.claude/skills/research-route-v3 ]; then
-  ln -s ~/.local/share/research-route-v3/research-route ~/.claude/skills/research-route-v3
+if [ ! -e ~/.claude/skills/research-route ] && [ ! -L ~/.claude/skills/research-route ]; then
+  ln -s ~/.local/share/research-route/skills/research-route ~/.claude/skills/research-route
 fi
 ```
 
-### Codex
+#### Codex
 
 ```bash
 mkdir -p ~/.codex/skills
-if [ ! -e ~/.codex/skills/research-route-v3 ] && [ ! -L ~/.codex/skills/research-route-v3 ]; then
-  ln -s ~/.local/share/research-route-v3/research-route ~/.codex/skills/research-route-v3
+if [ ! -e ~/.codex/skills/research-route ] && [ ! -L ~/.codex/skills/research-route ]; then
+  ln -s ~/.local/share/research-route/skills/research-route ~/.codex/skills/research-route
 fi
 ```
 
-### OpenCode
+#### OpenCode
 
 ```bash
 mkdir -p ~/.config/opencode/skills
-if [ ! -e ~/.config/opencode/skills/research-route-v3 ] && [ ! -L ~/.config/opencode/skills/research-route-v3 ]; then
-  ln -s ~/.local/share/research-route-v3/research-route ~/.config/opencode/skills/research-route-v3
+if [ ! -e ~/.config/opencode/skills/research-route ] && [ ! -L ~/.config/opencode/skills/research-route ]; then
+  ln -s ~/.local/share/research-route/skills/research-route ~/.config/opencode/skills/research-route
 fi
 ```
 
 ### One-Prompt Install for Any Agent
 
-> Clone `https://github.com/nestorfernando3/research-route.git` into `~/.local/share/research-route-v3`, then symlink the full `research-route/` directory into the `research-route-v3` skill path for this harness. Do not copy only `SKILL.md`; `references/`, `agents/`, and `scripts/` must stay available. Leave any existing install untouched unless I ask you to replace it.
+> Install Research Route V3 with `npx skills add nestorfernando3/research-route`, or clone `https://github.com/nestorfernando3/research-route.git` into `~/.local/share/research-route` and symlink the full `skills/research-route/` directory into this harness's `research-route` skill path. Do not copy only `SKILL.md`; `references/`, `agents/`, and `scripts/` must stay available. Leave any existing install untouched unless I ask you to replace it.
 
 ## Testing
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 research-route/scripts/check.py --help
+python3 skills/research-route/scripts/check.py --help
 ```
 
 ## Limits
