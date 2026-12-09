@@ -10,7 +10,7 @@ import unittest
 import zipfile
 from xml.etree import ElementTree
 
-SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "research-route" / "scripts"
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "skills" / "research-route" / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 import check  # noqa: E402
 

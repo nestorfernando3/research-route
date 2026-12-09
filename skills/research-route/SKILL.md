@@ -1,6 +1,8 @@
 ---
-name: research-route-v3
+name: research-route
 description: Use for academic papers, journal articles, and publication-bound essays requiring real literature grounding, live journal compliance, honest claim-to-evidence calibration, and an independent clean-room referee pass. Adapts pace to the user (step-by-step, guided pilot, or autonomous draft) while keeping project state minimal. Do not activate for isolated proofreading, quick summaries, or standalone citation formatting unless the user names Research Route.
+metadata:
+  version: "3.0.0"
 ---
 
 # Research Route V3
