@@ -2,117 +2,90 @@
 
 All notable changes to Research Route are documented here.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+This changelog follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [3.0.0] - 2026-12-08
 
-**Research Route V3 — Clean-Slate Redesign.** Rebuilt from forensic referee audits of four full-length manuscripts across four disciplines and journals (*Quantitative Science Studies*, *Revista Española de Sociología*, *Synthese*, and *Revista Internacional de Sociología*). Cuts ~90% of V2's administrative ceremony and redirects that budget into live journal compliance, citation-graph depth, honest claim-to-evidence calibration, zero fabricated human identity, and an independent clean-room referee pass.
+A clean-slate redesign informed by peer-review audits of four manuscripts across *Quantitative Science Studies*, *Revista Española de Sociología*, *Synthese*, and *Revista Internacional de Sociología*. Version 3 cuts about 90% of v2's bookkeeping files so sessions stay focused on journal requirements, literature depth, honest claims, and independent review.
 
 ### Added
 
-- **Interactive startup pace selector (`skills/research-route/SKILL.md`):** choose at session start between *Step-by-step (user leads)*, *Guided pilot (skill leads, 3 high-value checkpoints)*, and *Autonomous draft* (runs end-to-end with explicit `[PLACEHOLDER: ...]` tags and `DRAFT — PENDING HUMAN REVIEW` status, never fabricating authors, affiliations, ORCIDs, grants, or approvals).
-- **Minimal 5-file workspace initializer (`check.py init`):** creates `BRIEF.md`, `VENUE.json`, `SOURCES.md`, `library.bib`, and `manuscript/paper.md` (with optional `analysis/`, `REFEREE.md`, and `release/`), replacing ~115 governance files. Refuses to initialize inside the skill directory or into non-empty directories.
-- **Zero-dependency scientific & editorial linter and exporter (`skills/research-route/scripts/check.py`, 885 LOC, Python stdlib only):**
-  - **Live venue compliance (`VENUE.json`)** on `.md`, `.docx`, and `.tex`: all-inclusive vs. body-only word caps, minimum word warnings, Spanish/English abstract caps, keyword min/max counts and title-overlap rules, forbidden section numbering, bibliography size vs. journal median, and double-blind DOCX `docProps/core.xml` metadata and body ORCID leak checks.
-  - **Direct manuscript-level source access gate:** blocks `abstract_only` sources used as `core_interlocutor`, cited with page/section locators, or cited alongside verbatim quotations.
-  - **Scholarly consistency & hygiene checks:** anachronistic citation detector (event year > cited publication year), section cross-reference checker (catches off-by-one numbering), clean Chicago Markdown footnote handling (`[^1]:`), and internal pipeline leak detection (`BRIEF.md`, `VENUE.json`, `check.py`, `route.py`, script filenames).
-  - **Identity & placeholder hygiene:** ISO 7064 Mod 11-2 ORCID checksum validation, explicit block of the Josiah Carberry test ORCID (`0000-0002-1825-0097`) and reserved `.example` email domains, and clean separation of `--mode draft` (honest placeholders logged as `INFO`) vs. `--mode submission` (every unresolved `[PLACEHOLDER]` and `[BLOCKED]` tag fails as `ERROR`).
-  - **Optional `--live` online verification:** checks DOIs against Crossref and DataCite, flags Crossref retraction notices unless marked as adverse controls, checks ORCID existence on `pub.orcid.org`, and detects 404 repository URLs (GitHub/GitLab/OSF).
-  - **Built-in `export` command (`pandoc` wrapper):** compiles `.docx` and `.tex` with `--citeproc` and copies `library.bib`, with `--blind` stripping YAML `author`, `<!-- BEGIN DISCLOSURES -->` blocks, and disclosure/acknowledgment sections while scrubbing DOCX `docProps/core.xml` metadata (`creator`, `lastModifiedBy`, `description`, `subject`).
-- **Genre-adaptive substantive checks (`skills/research-route/references/substantive-checks.md`):** concise discipline-aware checklists for conceptual/humanities, empirical/mixed-methods, modeling/simulation/benchmark, and literature-review manuscripts, loaded only when relevant.
-- **Clean-room adversarial referee protocol (`skills/research-route/references/clean-room-referee.md`):** fresh, isolated subagent audit with zero conversation history requiring live literature-gap verification, one real empirical/code/query stress test when applicable, argument/register scrutiny, and live journal desk-reject verification.
-- **`skills.sh` CLI packaging (`skills/research-route/`):** reorganized the skill directory under `skills/research-route/` with `name: research-route` and `metadata.version: "3.0.0"` for one-command installation via `npx skills add nestorfernando3/research-route`.
-- **Real-paper regression test suite (`tests/test_check_v3.py`):** 8 automated tests reproducing concrete peer-review failure patterns from QSS, RES, *Synthese*, and RIS, plus workspace isolation, draft/submission placeholder modes, blinded DOCX metadata scrubbing, and CLI entrypoints.
+- Three session modes at startup: step-by-step (you approve each decision), guided (the agent pauses at three checkpoints), and autonomous draft (runs end-to-end with explicit placeholders and never invents author details).
+- A five-file workspace (brief, journal rules, sources table, bibliography, and manuscript, plus optional folders for analysis, referee notes, and exports), replacing more than 100 tracking files from v2. Setup (`check.py init`) refuses to overwrite a non-empty folder or run inside the skill directory.
+- Live journal checks (`check.py`, using only the Python standard library) for word and abstract limits, keyword rules, section numbering, bibliography depth, and double-blind compliance across Markdown, Word, and LaTeX files.
+- Source-access rules that stop unread, abstract-only papers from being used as central sources, quoted verbatim, or cited with page numbers.
+- Consistency checks for anachronistic citations (events dated after the cited source), broken section cross-references, and leaked internal filenames, with clean support for Chicago Markdown footnotes.
+- Author and placeholder safeguards that validate ORCID numbers, reject known dummy ORCIDs (such as Josiah Carberry) and `.example` emails, allow marked placeholders during drafting, and block unresolved placeholders before submission.
+- Optional online verification (`--live`) to check DOIs via Crossref and DataCite, flag retracted citations (unless marked as adverse controls), verify ORCID profiles, and catch broken GitHub, GitLab, or OSF links.
+- Built-in Word (`.docx`) and LaTeX (`.tex`) export via `pandoc` (`check.py export`), including a `--blind` option that strips author fields and disclosures and clears identifying metadata from exported Word files.
+- Short checklists tailored to conceptual and humanities papers, empirical and mixed-methods studies, modeling or benchmark work, and literature reviews, loaded only when relevant.
+- An independent referee pass run in a fresh agent session with no conversation history. It checks online for missing literature, runs a targeted empirical or analytical stress test when applicable, reviews argument and tone, and checks journal desk-reject rules.
+- One-command installation with `npx skills add nestorfernando3/research-route`.
 
 ### Changed
 
-- Streamlined `skills/research-route/SKILL.md` (~950 words) and `skills/research-route/agents/openai.yaml` for the V3 workflow and `$research-route` invocation.
-- Updated CI (`.github/workflows/test.yml`) to validate `tests/test_check_v3.py` and `skills/research-route/scripts/check.py --help` on Python 3.11.
-- Promoted Research Route V3 to the `main` default branch. V2 Slim remains archived on branch `codex/research-route-slim` and tag `v2.1.0`.
+- Shortened the main skill instructions to roughly 950 words to lower token use and support `$research-route` invocation.
+- Moved the skill into `skills/research-route/` for automatic discovery by coding agents and the `skills` CLI.
+- Promoted Research Route V3 to the `main` branch. V2 Slim remains available on the `codex/research-route-slim` branch and the `v2.1.0` tag.
 
 ### Removed
 
-- Legacy `route.py` (2,815 LOC), `work-items/`, POSIX lockfiles, schema v1/v2 migration machinery, 16-field per-source card templates, 10-file venue article essay templates, mandatory 10-question researcher interviews, `evaluations/` harness files, and same-context simulated peer reviews.
-
-### Validation
-
-- 8/8 automated tests pass (`python3 -m unittest discover -s tests -v`), including blinded DOCX export and `docProps/core.xml` scrubbing via `pandoc`.
-- CLI help and exit-code smoke tests pass.
+- The legacy `route.py` CLI, work-item folders, file locks, and v1/v2 migration tooling.
+- Heavyweight setup and tracking templates: 16-field source cards, 10-article venue essays, mandatory 10-question researcher interviews, old evaluation harness files, and same-context simulated peer reviews.
 
 ## [2.1.0] - 2026-08-28
 
-**Research Route Slim — Hardened Release Gates** (merged to `main` in PR #1; archived on branch `codex/research-route-slim` and tag `v2.1.0`).
+Hardened release checks for Research Route Slim (archived on the `codex/research-route-slim` branch and the `v2.1.0` tag).
 
-### Cleaner release prose
+### Added
 
-- Blocked local research paths, bibliography and matrix filenames, source-card and work-item identifiers, access-state labels, and pending-verification language from publication prose.
-- Required search and verification history to be rewritten as scholarly method before release.
-- Added a regression case based on an observed traceability leak in a rendered manuscript.
+- Prose checks that stop internal file paths, tracking IDs, access labels, and draft verification notes from leaking into published text.
+- Requirements to rewrite search and verification history as normal scholarly method before release.
+- Checks that verify declared word counts against the exported file and block stray PDF, DOCX, and HTML artifacts.
 
-### Stronger argument and release gates
+### Changed
 
-- Required structured claim records at argument and release checkpoints, reconciled `CLAIMS.md` with `claims/`, and linked claim evidence to existing source cards.
-- Blocked unresolved manuscript-targeted claims and orphan PDF, DOCX, and HTML artifacts at release.
-- Checked release scaffolding and declared word counts against the artifact.
-- Bound release approval to current source-manuscript and DOCX hashes, and kept material review debt blocking the argument review.
-- Made failed `advance` calls validate their output before creating work state.
-- Added regression tests for stale approval, unsafe release paths, deferred material work, partial `advance` state, and file-backed handoff replay; the suite passed 114 tests.
+- Required structured claim records linked to sources at review and release checkpoints, and blocked unresolved claims from release.
+- Tied release approval to the current manuscript and Word files so later edits require fresh approval, and kept major open revisions from slipping past argument review.
+- Stopped failed `advance` runs from leaving partial project state behind.
 
 ## [2.0.0] - 2026-08-08
 
-**Research Route Slim — Adaptive v2.**
+Adaptive v2 update for Research Route Slim.
 
-### Faster everyday work
+### Added
 
-- Added an adaptive route that moves routine exploration quickly and reserves deep checks for decisions that can damage the paper.
-- Added `advance` for recording a small result in one command.
-- Grouped deferred work into two reviews: one for argument and evidence, and one for final release quality.
-- A local replay of five routine tasks used 55.6% fewer commands and 54.6% less elapsed time than the detailed route.
+- An adaptive workflow that moves quickly through routine exploration and saves deeper checks for decisions that can harm the paper, cutting commands and elapsed time by more than half in local replays.
+- A single-command `advance` step for recording small updates.
+- Prose checks for internal filenames, scripts, version labels, telegraphic sentences, and promotional or combative phrasing, plus release checks for Markdown, plain text, LaTeX, and Word exports.
+- Progressive journal profiling: three full articles for early orientation, ten before submission.
+- Structured tracking for claims, release records, risk levels, verification status, open revisions, and author approval, along with dedicated research, venue, prose, release, and submission checkpoints.
+- A dry-run migration tool for v1 projects that preserves privacy boundaries; existing v1 projects stayed readable until upgraded.
 
-### Cleaner academic manuscripts
+### Changed
 
-- Added prose checks for internal file names, scripts, version labels, ledger fragments, telegraphic sentences, and promotional or combative language.
-- Added release checks for Markdown, text, LaTeX, and DOCX artifacts.
+- Grouped deferred checks into two reviews: one for argument and evidence, and one for final release quality.
 - Kept the final manuscript separate from research ledgers, reproducibility materials, and internal production notes.
-- Added progressive venue work: three full texts could support an early orientation; ten were required before submission.
-
-### Safer project state
-
-- Added schema v2 with structured claims, release records, risk levels, verification, review debt, and author approval.
-- Added `research`, `venue`, `prose`, `release`, and `submission` checkpoints.
-- Added safe v1 migration with a mandatory dry run, legacy-cycle normalization, handoff refresh, and explicit privacy blocks.
-- Existing schema-v1 projects remained readable until their owner chose to migrate.
-
-### Validation
-
-- 100 automated tests passed.
-- Skill validation and Python compilation passed.
-- Migration and adaptive-route replays passed on temporary copies of PAIDEIA, *Suicidal Empathy*, and the fascism project. Existing parallel state and private material remained visible as intentional blocks.
 
 ## [1.1.0] - 2026-07-18
 
-**Research Route Slim — Compact Prompt Edition.**
+Compact prompt edition for Research Route Slim.
 
 ### Added
 
-- Published `research-route-slim`, a compact 800-word variant with decision-first responses.
-- Added public six-scenario benchmark evidence: median 16.5/20 and zero critical failures.
+- `research-route-slim`, an 800-word variant built for concise, decision-first responses.
+- Public six-scenario evaluation results for the Slim edition (median 16.5/20, zero critical failures).
+
+### Changed
+
 - Updated installation instructions and agent metadata for the Slim variant.
-
-### Validation
-
-- 86 tests passed.
-- Skill validation passed.
-- All six Slim scenario scores matched their selected GREEN scores.
-- No superiority claim over the original Research Route version was made.
 
 ## [1.0.0] - 2026-07-14
 
-**Initial Research Route Release.**
+Initial release of Research Route.
 
 ### Added
 
-- Portable, file-backed academic writing skill (`ROUTE.md`, `HANDOFF.md`, `RESEARCHER.md`, `VENUE.md`, `CLAIMS.md`, `DECISIONS.md`) designed to survive agent switches and long revision cycles.
-- Standard-library Python CLI (`route.py`) with descriptor-pinned POSIX safety for workspace initialization, work-item allocation, claim tracking, validation, and handoffs.
-- Researcher profile privacy boundaries, venue fingerprinting, contribution pressure-testing, and bilingual Spanish/English terminology support.
-- Project README, logo, and baseline evaluation harness.
+- An academic writing skill built around plain Markdown project files so work survives agent switches and long revision cycles.
+- A standard-library Python CLI (`route.py`) for project setup, task tracking, claim checks, validation, and handoffs.
+- Privacy boundaries for personal researcher notes, target-journal profiling, contribution checks, and bilingual Spanish/English terminology support.
