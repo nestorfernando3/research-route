@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Route V3"
+  short_description: "Direct, low-token academic paper workflow with live venue checks and clean-room referee audit"
+  default_prompt: "Use $research-route to plan, research, draft, lint, and adversarially audit a publishable academic paper."
