@@ -1,4 +1,4 @@
 interface:
-  display_name: "Research Route Slim"
-  short_description: "Advance academic papers with adaptive rigor and grouped review"
-  default_prompt: "Use $research-route-slim to advance an academic paper quickly while preserving critical evidence and release checks."
+  display_name: "Research Route V3"
+  short_description: "Direct, low-token academic paper workflow with live venue checks and clean-room referee audit"
+  default_prompt: "Use $research-route-v3 to plan, research, draft, lint, and adversarially audit a publishable academic paper."

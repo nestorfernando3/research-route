@@ -1,90 +1,69 @@
 ---
-name: research-route-slim
-description: Use for sustained or multi-stage academic paper projects involving durable research state, venue or contribution work, bilingual argument revision, publication-bound prose, or transfer between agents and harnesses. Use the adaptive route to move quickly through reversible work and batch non-critical review debt. Do not activate for isolated proofreading, citation formatting, one-off summaries, or narrow lookups unless the user names Research Route.
+name: research-route-v3
+description: Use for academic papers, journal articles, and publication-bound essays requiring real literature grounding, live journal compliance, honest claim-to-evidence calibration, and an independent clean-room referee pass. Adapts pace to the user (step-by-step, guided pilot, or autonomous draft) while keeping project state minimal. Do not activate for isolated proofreading, quick summaries, or standalone citation formatting unless the user names Research Route.
 ---
 
-# Research Route Slim
+# Research Route V3
 
-Maintain a portable academic project while matching rigor to consequence, reversibility, and correction cost.
+Produce a defensible, publishable paper with minimal file and token overhead: verify journal rules and literature live, match claims honestly to evidence, never fabricate human identity or unread sources, and pressure-test the draft in a clean-room referee pass.
 
-## Contract
+## 0. Start or resume — choose the mode first
 
-- Keep canonical state in the external project root. `ROUTE.md` governs; `HANDOFF.md` transfers a snapshot and never overrides it.
-- Keep four layers separate: research state, reproducible materials, academic manuscript, and editorial release package.
-- Preserve researcher agency, privacy, source integrity, rights, authorship, and accountable AI disclosure.
-- Report the intellectual result first, then uncertainty, block or approval, and the exact next action.
+Never initialize a project inside this skill directory; use an external `<root>`.
 
-## Start or resume
+- **New paper:** Before heavy work, ask the user once how they want to run the session:
+  1. **Step-by-step (user leads):** present 2–3 concrete options at each turn and wait before advancing.
+  2. **Guided pilot (skill leads, recommended):** drive the route proactively and pause at **3 checkpoints** — (1) scope, venue, and missing PDFs; (2) argument/findings skeleton before drafting full prose; (3) clean-room referee report and real author data before final export.
+  3. **Autonomous draft:** run end-to-end without pausing, put explicit `[PLACEHOLDER: ...]` tags for all missing author, affiliation, ORCID, funding, and repository fields, and label the output `DRAFT — PENDING HUMAN REVIEW`.
+- **Resuming:** Read only `BRIEF.md` and `VENUE.json` first. Offer to switch pace if the user asks.
 
-Set `<skill-dir>` to this directory and `<root>` to an external project directory. Never initialize inside the skill package.
-
-```bash
-python3 <skill-dir>/scripts/route.py init <root> --title "<title>" --language <language> --schema-version 2
-```
-
-For a legacy root, run `migrate --dry-run` before `migrate --apply`. Read `ROUTE.md` and `HANDOFF.md`, then open only artifacts linked to the objective. Keep private material outside the portable root and external prompts.
-
-Before handling participants, personal, sensitive, Indigenous, community-governed, protected, copyrighted, or restricted material, complete the early ethics gate in `references/research-and-claims.md`. Critical work cannot be deferred.
-
-## Adaptive route
-
-Classify work as `routine`, `material`, or `critical`.
-
-- `routine`: exploration, organization, provisional outlines, low-consequence wording, and reversible searches. Record it with the short path:
-
-  ```bash
-  python3 <skill-dir>/scripts/route.py advance --root <root> --title "<title>" --type <type> --owner <owner> --output <path> --review-later
-  ```
-
-- `material`: synthesis, secondary claims, venue orientation, method framing, and substantial prose. Accumulate it for the argument review.
-- `critical`: ethics, privacy, source access, quotations, decisive claims, method, results, rights, authorial decisions, and submission. Verify immediately and never pass it through `--review-later`.
-
-Use `new`, `claim`, `complete`, and `release` for shared or long-running work. A provisional item remains resumable and does not satisfy dependencies until verified.
-
-Record complete source cards only for cited, decisive, or adverse sources. Keep candidate sources to verified identity, access level, and selection or discard reason. Track substantive claims in `claims/C-NNN-<slug>.md` with one of `supported | inferred | provisional | disputed | unverified`. The `CLAIMS.md` index must list every structured claim; each claim's `evidence` must name an existing `S-NN` source card and its access level must support the claim state.
-
-## Two joint reviews
-
-Run the grouped argument review before stabilizing thesis, method, or publication-bound sections:
+Initialize a new workspace in one command (creates `BRIEF.md`, `VENUE.json`, `SOURCES.md`, `library.bib`, and `manuscript/paper.md`):
 
 ```bash
-python3 <skill-dir>/scripts/route.py review --root <root> --stage argument
+python3 <skill-dir>/scripts/check.py init <root> --title "<title>" --language <lang> --mode <step-by-step|guided|autonomous>
 ```
 
-Resolve claims, evidence, inferences, rivals, method, and material review debt together. Run the release review for prosa, continuity, ethics, rights, references, venue, AI disclosure, artifacts, and final author approval:
+Keep project state to these core files (+ optional `analysis/` if empirical, `REFEREE.md`, and `release/`). Do not create ticket folders, lockfiles, or per-source stub files.
+
+## 1. Frame & live venue rules (`BRIEF.md`, `VENUE.json`)
+
+- Define the question, working thesis, honest genre label (essay, conceptual/theoretical, empirical, mixed, or review — never claim "systematic review" or "explanatory mixed methods" unless actually executed), and a realistic condition that would refute or narrow the thesis.
+- Fetch the target journal's **live official author-guidelines page** and record exact rules in `VENUE.json` (`guidelines_url`, `checked_date`, word cap + whether references/tables count, abstract word cap, keyword count and title-overlap rule, section numbering rule, citation style, blinding rule, and typical reference median). If a rule cannot be fetched live, mark it `null` and flag it — never guess from memory.
+- Inspect **3–5 recent representative articles** from the journal (not 10 long reports) to calibrate typical bibliography depth, opening moves, and register sobriety. Record concise notes inside `VENUE.json`.
+- *Done when:* `BRIEF.md` states question, thesis, honest genre, and realistic refutation condition; `VENUE.json` holds live-checked limits (or explicit nulls).
+
+## 2. Literature by citation graph (`SOURCES.md`, `library.bib`)
+
+- Avoid the open-access streetlight effect: combine direct search with **citation-graph snowballing** (who the seed works and the target journal's own articles actually cite) plus regional/non-English databases whenever the topic requires them (e.g., SciELO, Redalyc, Dialnet for Ibero-American work).
+- Log every cited work in `SOURCES.md`'s single table with real `access_level` (`full_text | primary | dataset | abstract_only`) and `role` (`core_interlocutor | evidence | context`). Record verbatim quotations with exact page/section locators **only** for passages you actually quote.
+- **Hard access rule:** Never rebut in detail, quote verbatim, cite page locators, or anchor your central concept on an `abstract_only` source. If a `core_interlocutor` is paywalled, ask the user for the PDF or narrow the claim (in autonomous mode, mark `[BLOCKED: full text required for <citekey>]` and do not pretend to have read it).
+- *Checkpoint 1 (guided / step-by-step):* confirm `BRIEF.md`, `VENUE.json`, core interlocutors, and any paywalled PDFs needed from the user.
+
+## 3. Adaptive substance check
+
+Read `references/substantive-checks.md` and apply **only** the short block matching what this paper genuinely does. Keep methodology proportional to the paper — clarity and intellectual honesty beat gratuitous numbers. Record any post-hoc adjustment to a rule, sample, or coding choice openly in `BRIEF.md`'s deviations log; never present post-hoc changes as pre-specified.
+
+- *Checkpoint 2 (guided / step-by-step):* confirm the refined thesis, key evidence/arguments, and section plan **before** drafting full-length prose.
+
+## 4. Draft & scientific lint (`manuscript/paper.md`, `check.py`)
+
+- Draft directly into clean, continuous academic prose matched to the venue's sober register and the user's voice (adapt to any user-supplied voice guide without forcing an interview). Keep arguments concrete and avoid combative slogans, inflated emphasis, internal filenames/scripts, and overclaimed significance. Split into `manuscript/sections/` only if length (>6,000 words) makes modular editing cleaner.
+- **Zero fake humans:** Never invent author names, affiliations, ORCIDs, emails, grant numbers, repository URLs, or author approvals. Leave explicit `[PLACEHOLDER: ...]` tags until the real author provides them. Keep sensitive or private personal notes outside the project root.
+- Run the scientific linter and fix every blocking error before review:
 
 ```bash
-python3 <skill-dir>/scripts/route.py review --root <root> --stage release
+python3 <skill-dir>/scripts/check.py audit <root> --mode draft --live
 ```
 
-Use `light` rigor for reversible work and `deep` rigor for critical work. Merge editor, sympathetic-reviewer, and skeptical-reviewer perspectives into the grouped reviews; run independent adversarial passes only when a critical threat appears.
+## 5. Clean-room adversarial referee (`REFEREE.md`) & export
 
-## Venue and validation
-
-Use three full texts plus current official requirements for provisional venue orientation. Require ten representative full texts, stratified evidence, classification of conclusions, and researcher approval only before submission.
-
-Run focused checkpoints:
+- Launch a **fresh, isolated subagent** (clean context — zero conversation history, no `BRIEF.md` rationalizations) with `references/clean-room-referee.md` plus **only** `manuscript/paper.md`, `VENUE.json`, `SOURCES.md`, `library.bib`, and `analysis/` (if present). Save its report to `REFEREE.md`.
+- Triage and fix substantive, bibliographic, and venue defects (or escalate to the user if a fix requires new data, a thesis change, or a paywalled PDF). Re-run `check.py audit`.
+- Export clean submission or draft artifacts (`release/manuscript.docx`, `.tex`, `library.bib`, scrubbed XML metadata when double-blind):
 
 ```bash
-python3 <skill-dir>/scripts/route.py validate --root <root> --checkpoint argument
-python3 <skill-dir>/scripts/route.py validate --root <root> --checkpoint prose --release <id>
-python3 <skill-dir>/scripts/route.py validate --root <root> --checkpoint venue
-python3 <skill-dir>/scripts/route.py validate --root <root> --checkpoint submission --release <id>
+python3 <skill-dir>/scripts/check.py export <root> --blind --to docx,tex
+python3 <skill-dir>/scripts/check.py audit <root> --artifact release/manuscript.docx --mode <draft|submission>
 ```
 
-`prose` checks Markdown, text, LaTeX, and DOCX for internal routes, filenames, source-card and work-item IDs, access-state labels, hashes, scripts, version labels, draft language, release scaffolding, inaccurate declared word counts, ledger fragments, telegraphic sentences, and promotional or combative register. It skips code, tables, formulas, and headings. Translate relevant search and verification history into complete methodological prose that names scholarly procedures; keep local paths, record IDs, file counts, agent actions, and pending-work instructions in the research layer. Scripts detect and verify; they do not rewrite prose. Correct findings or record an author-approved exception tied to the artifact hash.
-
-The clean-room review receives only the manuscript, venue guide, verified claims, and authorized voice profile. A release must show complete academic sentences, explicit connectors, continuous reasoning, and no unjustified production scaffolding. AI disclosure states functions, verification, and responsibility without narrating prompts, skills, scripts, or Codex internals.
-
-## Close and transfer
-
-Before release, recheck current ethics, permissions, rights, privacy, authorship, disclosure, and policy requirements. Then generate and validate the handoff:
-
-```bash
-python3 <skill-dir>/scripts/route.py handoff --root <root>
-python3 <skill-dir>/scripts/route.py validate --root <root> --checkpoint handoff
-```
-
-Structural validation reports structural integrity only. `argument` and later checkpoints require structured claims and resolvable source evidence. `release` and `submission` block unresolved manuscript-targeted claims and manuscript PDF, DOCX, or HTML artifacts without a release manifest. `submission` composes structural, handoff, research, prose, venue, ethics, bibliography, review, and exact-version approval; it blocks every unresolved critical or material debt.
-
-Read only the references needed for the active decision: `researcher-profile.md`, `venue-fingerprint.md`, `research-and-claims.md`, and `writing-and-review.md`.
+- *Checkpoint 3:* report the intellectual result first, then `REFEREE.md`'s verdict and fixes, any remaining `[PLACEHOLDER]` or `[BLOCKED]` items, and the exact next action. Only run `--mode submission` once the real human supplies real identity data and approves the exact version.

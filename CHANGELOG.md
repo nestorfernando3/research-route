@@ -1,62 +1,26 @@
 # Changelog
 
-All notable changes to this project are documented here.
+All notable changes to Research Route are documented here.
 
-## Unreleased
+## [3.0.0 — Research Route V3] - 2026-12-08
 
-### Cleaner release prose
-
-- Blocked local research paths, bibliography and matrix filenames, source-card and work-item identifiers, access-state labels, and pending-verification language from publication prose.
-- Required search and verification history to be rewritten as scholarly method before release.
-- Added a regression case based on an observed traceability leak in a rendered manuscript.
-
-### Stronger argument and release gates
-
-- Required structured claim records at argument and release checkpoints, reconciled `CLAIMS.md` with `claims/`, and linked claim evidence to existing source cards.
-- Blocked unresolved manuscript-targeted claims and orphan PDF, DOCX, and HTML artifacts at release.
-- Checked release scaffolding and declared word counts against the artifact.
-- Added seven regression tests for claim reconciliation, source access, unresolved claims, orphan artifacts, release scaffolding, and word counts; the suite now passes 108 tests.
-
-## [Research Route Slim — 2026-08-08]
-
-### Faster everyday work
-
-- Added an adaptive route that moves routine exploration quickly and reserves deep checks for decisions that can damage the paper.
-- Added `advance` for recording a small result in one command.
-- Grouped deferred work into two reviews: one for argument and evidence, and one for final release quality.
-- A local replay of five routine tasks used 55.6% fewer commands and 54.6% less elapsed time than the detailed route.
-
-### Cleaner academic manuscripts
-
-- Added prose checks for internal file names, scripts, version labels, ledger fragments, telegraphic sentences, and promotional or combative language.
-- Added release checks for Markdown, text, LaTeX, and DOCX artifacts.
-- Kept the final manuscript separate from research ledgers, reproducibility materials, and internal production notes.
-- Added progressive venue work: three full texts can support an early orientation; ten are required before submission.
-
-### Safer project state
-
-- Added schema v2 with structured claims, release records, risk levels, verification, review debt, and author approval.
-- Added `research`, `venue`, `prose`, `release`, and `submission` checkpoints.
-- Added safe v1 migration with a mandatory dry run, legacy-cycle normalization, handoff refresh, and explicit privacy blocks.
-- Existing schema-v1 projects remain readable until their owner chooses to migrate.
-
-### Validation
-
-- 100 automated tests pass.
-- Skill validation and Python compilation pass.
-- Migration and adaptive-route replays pass on temporary copies of PAIDEIA, *Suicidal Empathy*, and the fascism project. Existing parallel state and private material remain visible as intentional blocks.
-
-## [Research Route Slim — 2026-07-18]
+Clean-slate redesign focused on publishable paper quality, low token footprint, interactive adaptability, and deterministic verification of real peer-review failure modes.
 
 ### Added
 
-- Published `research-route-slim`, a compact 800-word variant with decision-first responses.
-- Added public six-scenario benchmark evidence: median 16.5/20 and zero critical failures.
-- Updated installation instructions and agent metadata for the Slim variant.
+- **Startup pace selector:** choose between *Step-by-step (user leads)*, *Guided pilot (skill leads, 3 checkpoints)*, and *Autonomous draft* (`[PLACEHOLDER: ...]` + `DRAFT` status, zero fake humans).
+- **Minimal project workspace (`check.py init`):** 5 core files (`BRIEF.md`, `VENUE.json`, `SOURCES.md`, `library.bib`, `manuscript/paper.md`) instead of 100+ governance artifacts.
+- **Scientific & editorial linter (`research-route/scripts/check.py`):**
+  - Hard compliance checks against live `VENUE.json` rules on `.md`, `.docx`, and `.tex` (all-inclusive vs. body-only word caps, Spanish/English abstract caps, keyword count and title-overlap rule, forbidden section numbering, bibliography size vs. journal median, double-blind `docProps/core.xml` audit).
+  - Direct manuscript-level enforcement blocking `abstract_only` sources used as `core_interlocutor` or cited with verbatim quotes / page locators.
+  - Anachronistic citation detector (event year > cited publication year), section cross-reference checker, clean Chicago Markdown footnote handling (`[^1]:`), and internal leak detection.
+  - Identity hygiene gate: ISO 7064 Mod 11-2 ORCID validation, explicit block of Josiah Carberry test ORCID and `.example` domains, clean separation of `draft` (placeholders allowed) vs. `submission` (zero placeholders).
+  - Optional `--live` verification for DOIs, Crossref retraction flags, ORCID existence, and repository URLs.
+  - Built-in `export` command (`pandoc` wrapper) with `--blind` disclosure stripping and DOCX `docProps/core.xml` metadata scrubbing.
+- **Adaptive substantive checks (`references/substantive-checks.md`):** concise, genre-adaptive checks loaded only when relevant.
+- **Clean-room adversarial referee (`references/clean-room-referee.md`):** isolated fresh-subagent audit protocol requiring live literature gap checks, empirical/code/query stress tests, and live venue compliance verification.
+- **Real-paper regression suite (`tests/test_check_v3.py`):** automated tests reproducing the concrete failure patterns observed across four external peer reviews (QSS, RES, *Synthese*, RIS).
 
-### Validation
+### Removed
 
-- 86 tests pass.
-- Skill validation passes.
-- All six Slim scenario scores match their selected GREEN scores.
-- No superiority claim over the original Research Route version is made.
+- Legacy `route.py` (2,815 LOC), `work-items/`, POSIX lockfiles, schema v1/v2 migration machinery, 16-field per-source card templates, 10-file venue article templates, mandatory 10-question researcher interviews, and same-context simulated peer reviews. (V2 Slim remains preserved on branch `codex/research-route-slim`.)
