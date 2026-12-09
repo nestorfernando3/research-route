@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Route V3 — Unscramble Research into a Publishable Paper</title>
+  <meta name="description" content="Clean-slate, low-token academic paper skill for Claude Code, Codex, Antigravity, and OpenCode: live journal guidelines, citation-graph depth, deterministic scientific linting, and a clean-room referee pass.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/nestorfernando3/research-route">
+  <meta property="og:title" content="Research Route V3 — Unscramble Research into a Publishable Paper">
+  <meta property="og:description" content="Live journal rules, citation-graph grounding, deterministic scientific linting, and an isolated clean-room referee pass in 6 transparent project files.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/nestorfernando3/research-route/main/assets/research-route-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Route V3">
+  <meta name="twitter:description" content="Unscramble research into a publishable paper. Six core files, deterministic scientific linting, and a clean-room referee pass.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/nestorfernando3/research-route/main/assets/research-route-banner.png">
+  <link rel="icon" type="image/png" href="../assets/layers/logo/mark-square-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../docs/design-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="sr-only" id="copy-live-region" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand-link" href="#top" aria-label="Research Route home">
+        <img class="brand-emblem logo-light" src="../assets/layers/logo/logo-emblem-transparent.png" alt="" width="66" height="24">
+        <img class="brand-emblem logo-dark" src="../assets/layers/logo/logo-emblem-dark-transparent.png" alt="" width="66" height="24">
+        <span class="brand-wordmark">Research Route</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#linter">Linter</a>
+        <a href="#referee">Referee</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to Night Study dark theme"
+        >
+          <svg class="theme-icon icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="theme-label">Paper</span>
+        </button>
+        <a class="btn-primary nav-install-cta" href="#install">Install Skill</a>
+        <button
+          class="nav-menu-btn"
+          id="nav-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg class="menu-icon icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="menu-icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="wrap mobile-nav-inner">
+        <a href="#workflow">Workflow</a>
+        <a href="#linter">Linter</a>
+        <a href="#referee">Referee</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ================================================================
+         SECTION 1: FULL-BLEED LAYERED PERSPECTIVE HERO ("UNSCRAMBLE IT")
+         ================================================================ -->
+    <section class="hero-section" id="top" aria-labelledby="hero-heading">
+      <div class="hero-sticky" id="hero-sticky">
+        <!-- Editorial Hero Copy Overlay (First in DOM order for screen readers) -->
+        <div class="hero-copy-layer" id="hero-copy-layer">
+          <div class="wrap">
+            <div class="hero-header-grid">
+              <div data-enter="1">
+                <h1 class="hero-title" id="hero-heading">
+                  Unscramble research into a <em>publishable paper.</em>
+                </h1>
+              </div>
+
+              <div class="hero-right-col" data-enter="2">
+                <p class="hero-lead">
+                  Live journal rules, citation-graph depth, deterministic scientific linting, and an isolated clean-room referee pass for Claude Code, Codex, Antigravity, and OpenCode — kept in six transparent project files.
+                </p>
+                <div class="hero-actions">
+                  <button
+                    class="cli-pill"
+                    id="hero-copy-btn"
+                    type="button"
+                    data-copy="npx skills add nestorfernando3/research-route"
+                    aria-label="Copy install command npx skills add nestorfernando3/research-route"
+                  >
+                    <span class="cli-prompt" aria-hidden="true">$</span>
+                    <span class="cli-cmd-text">npx skills add nestorfernando3/research-route</span>
+                    <span class="cli-copy-tag">Copy</span>
+                  </button>
+                  <a class="btn-secondary" href="#workflow">Explore the route</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Bleed Edge-to-Edge Layered Perspective Stage -->
+        <div
+          class="stage-viewport"
+          id="hero-stage"
+          role="img"
+          aria-label="Layered perspective diagram illustrating tangled research notes passing through a calibration prism with three checkpoints into aligned, publication-ready manuscript folios"
+        >
+          <div class="stage-rig" id="stage-rig">
+            <!-- Ground-plane archival grid (deep bleed so tilted horizon never clips) -->
+            <div class="depth-plane plane-base plane-set-light" id="plane-l0">
+              <img src="../assets/layers/hero/00-background-grid.png" alt="" width="1344" height="756">
+            </div>
+
+            <div class="depth-plane plane-base plane-set-dark" id="plane-d0">
+              <img src="../assets/layers/banner/00-night-study-grid-bg.png" alt="" width="1344" height="756">
+            </div>
+
+            <!-- 16:9 optical frame where Light and Dark layers share identical 1344x756 centroids -->
+            <div class="stage-art-frame" id="stage-art-frame">
+              <!-- Live geometric projection overlay: hairline vanishing rays + 5 stepped interpolated planes -->
+              <svg
+                class="projection-svg"
+                id="projection-svg"
+                viewBox="0 0 1344 756"
+                preserveAspectRatio="xMidYMid meet"
+                aria-hidden="true"
+              >
+                <g class="proj-rays" id="proj-rays">
+                  <line class="proj-ray" id="proj-ray-0" x1="122" y1="150" x2="898" y2="142" />
+                  <line class="proj-ray" id="proj-ray-1" x1="552" y1="150" x2="1250" y2="142" />
+                  <line class="proj-ray" id="proj-ray-2" x1="552" y1="606" x2="1250" y2="614" />
+                  <line class="proj-ray" id="proj-ray-3" x1="122" y1="606" x2="898" y2="614" />
+                </g>
+
+                <g class="proj-steps" id="proj-steps">
+                  <polygon class="proj-step step-0" id="proj-step-0" />
+                  <polygon class="proj-step step-1" id="proj-step-1" />
+                  <polygon class="proj-step step-2" id="proj-step-2" />
+                  <polygon class="proj-step step-3" id="proj-step-3" />
+                  <polygon class="proj-step step-4" id="proj-step-4" />
+                </g>
+
+                <g class="proj-anchors" id="proj-anchors">
+                  <polygon class="proj-anchor-box anchor-chaos" id="proj-box-left" />
+                  <polygon class="proj-anchor-box anchor-folios" id="proj-box-right" />
+                  <rect class="proj-node" id="proj-n0" width="6" height="6" />
+                  <rect class="proj-node" id="proj-n1" width="6" height="6" />
+                  <rect class="proj-node" id="proj-n2" width="6" height="6" />
+                  <rect class="proj-node" id="proj-n3" width="6" height="6" />
+                  <rect class="proj-node node-accent" id="proj-n4" width="6" height="6" />
+                  <rect class="proj-node node-accent" id="proj-n5" width="6" height="6" />
+                  <rect class="proj-node node-accent" id="proj-n6" width="6" height="6" />
+                  <rect class="proj-node node-accent" id="proj-n7" width="6" height="6" />
+                </g>
+              </svg>
+
+              <!-- LIGHT MODE (Editorial Paper) 3 Independent Anchored RGBA Planes -->
+              <div class="depth-plane plane-chaos plane-set-light" id="plane-l1">
+                <img src="../assets/layers/hero/01-chaos-threads.png" alt="" width="1344" height="756">
+              </div>
+
+              <div class="depth-plane plane-prism plane-set-light" id="plane-l2">
+                <img src="../assets/layers/hero/02-prism-route.png" alt="" width="1344" height="756">
+                <svg class="route-pulse-svg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <g class="checkpoint-halo"><circle cx="574" cy="378" r="14" fill="#D98A1C" /></g>
+                  <g class="checkpoint-halo delay-1"><circle cx="714" cy="378" r="13" fill="#D98A1C" /></g>
+                  <g class="checkpoint-halo delay-2"><circle cx="806" cy="378" r="13" fill="#D98A1C" /></g>
+                  <circle class="pulse-dot" cx="574" cy="378" r="4.5" fill="#1B7F79" />
+                  <circle class="pulse-dot pulse-delay-1" cx="574" cy="378" r="4.5" fill="#D98A1C" />
+                  <circle class="pulse-dot pulse-delay-2" cx="574" cy="378" r="4" fill="#1B7F79" />
+                </svg>
+                <div class="prism-specular" id="prism-specular" aria-hidden="true"></div>
+              </div>
+
+              <div class="depth-plane plane-folios plane-set-light" id="plane-l3">
+                <img src="../assets/layers/hero/03-manuscript-folios.png" alt="" width="1344" height="756">
+              </div>
+
+              <!-- DARK MODE (Night Study) 3 True Independent Pixel-Aligned 1344x756 RGBA Planes -->
+              <div class="depth-plane plane-chaos plane-set-dark" id="plane-d1">
+                <img src="../assets/layers/hero/01-chaos-threads-dark.png" alt="" width="1344" height="756">
+              </div>
+
+              <div class="depth-plane plane-prism plane-set-dark" id="plane-d2">
+                <img src="../assets/layers/hero/02-prism-route-dark.png" alt="" width="1344" height="756">
+                <svg class="route-pulse-svg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <g class="checkpoint-halo"><circle cx="574" cy="378" r="14" fill="#F0A83B" /></g>
+                  <g class="checkpoint-halo delay-1"><circle cx="714" cy="378" r="13" fill="#F0A83B" /></g>
+                  <g class="checkpoint-halo delay-2"><circle cx="806" cy="378" r="13" fill="#F0A83B" /></g>
+                  <circle class="pulse-dot" cx="574" cy="378" r="4.5" fill="#34B8B0" />
+                  <circle class="pulse-dot pulse-delay-1" cx="574" cy="378" r="4.5" fill="#F0A83B" />
+                  <circle class="pulse-dot pulse-delay-2" cx="574" cy="378" r="4" fill="#34B8B0" />
+                </svg>
+                <div class="prism-specular" id="prism-specular-dark" aria-hidden="true"></div>
+              </div>
+
+              <div class="depth-plane plane-folios plane-set-dark" id="plane-d3">
+                <img src="../assets/layers/hero/03-manuscript-folios-dark.png" alt="" width="1344" height="756">
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft editorial atmospheric edge scrims (top fades cleanly with hero copy) -->
+          <div class="hero-scrim-top" id="hero-scrim-top" aria-hidden="true"></div>
+          <div class="hero-scrim-bottom" aria-hidden="true"></div>
+        </div>
+
+        <!-- Subtle desktop-only scroll cue (fades cleanly once user starts scrolling) -->
+        <div class="hero-scroll-hint" id="hero-scroll-hint" aria-hidden="true">
+          <span>Scroll to invert perspective</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7"></path>
+          </svg>
+        </div>
+
+        <!-- Minimal hairline scroll progress thread + WCAG-compliant motion pause -->
+        <div class="hero-scroll-thread" id="hero-scroll-thread" aria-hidden="true">
+          <span class="hero-scroll-thread-fill" id="hero-scroll-thread-fill"></span>
+        </div>
+        <button
+          class="quiet-motion-toggle"
+          id="motion-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Pause hero motion"
+        >
+          Pause motion
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: PACE SELECTOR & 3-CHECKPOINT WORKFLOW
+         ================================================================ -->
+    <section class="band" id="workflow" aria-labelledby="workflow-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="workflow-heading">Pick your rhythm. Keep six files.</h2>
+          </div>
+          <p class="section-sub">
+            Every project starts by choosing how much control you want. Research Route V3 drops administrative file sprawl and focuses strictly on hard scholarly gates before export.
+          </p>
+        </div>
+
+        <div class="pace-tabs" role="tablist" aria-label="Session pace modes">
+          <button
+            class="pace-card"
+            id="pace-tab-step"
+            type="button"
+            role="tab"
+            data-pace="step"
+            aria-selected="false"
+            aria-controls="checkpoint-rail"
+            tabindex="-1"
+          >
+            <span class="pace-tag">--mode step-by-step</span>
+            <h3>Step-by-step</h3>
+            <p>You lead every decision. The skill presents two or three concrete options per turn and waits before advancing.</p>
+          </button>
+
+          <button
+            class="pace-card"
+            id="pace-tab-guided"
+            type="button"
+            role="tab"
+            data-pace="guided"
+            aria-selected="true"
+            aria-controls="checkpoint-rail"
+            tabindex="0"
+          >
+            <span class="pace-tag">--mode guided · Recommended</span>
+            <h3>Guided pilot</h3>
+            <p>The skill drives literature, venue calibration, and drafting proactively, pausing at three high-leverage checkpoints.</p>
+          </button>
+
+          <button
+            class="pace-card"
+            id="pace-tab-autonomous"
+            type="button"
+            role="tab"
+            data-pace="autonomous"
+            aria-selected="false"
+            aria-controls="checkpoint-rail"
+            tabindex="-1"
+          >
+            <span class="pace-tag">--mode autonomous</span>
+            <h3>Autonomous draft</h3>
+            <p>Runs end-to-end with explicit <code>[PLACEHOLDER]</code> tags and <code>DRAFT</code> status, never inventing authors, ORCIDs, or approvals.</p>
+          </button>
+        </div>
+
+        <div class="workflow-board">
+          <div
+            class="checkpoint-rail"
+            id="checkpoint-rail"
+            role="tabpanel"
+            aria-labelledby="pace-tab-guided"
+            tabindex="0"
+          ></div>
+
+          <div class="workspace-tree" aria-label="Project workspace files created by check.py init">
+            <div class="tree-header">
+              <span>check.py init &lt;root&gt;</span>
+              <span class="tree-badge">6 core files + release/</span>
+            </div>
+            <div class="tree-row"><span class="tree-file">BRIEF.md</span><span class="tree-note">Question, thesis, refutation condition</span></div>
+            <div class="tree-row"><span class="tree-file">VENUE.json</span><span class="tree-note">Live official journal caps</span></div>
+            <div class="tree-row"><span class="tree-file">SOURCES.md</span><span class="tree-note">Access levels &amp; verified quotes</span></div>
+            <div class="tree-row"><span class="tree-file">library.bib</span><span class="tree-note">1:1 BibTeX citations</span></div>
+            <div class="tree-row"><span class="tree-file">manuscript/paper.md</span><span class="tree-note">Living manuscript draft</span></div>
+            <div class="tree-row"><span class="tree-file">REFEREE.md</span><span class="tree-note">Clean-room audit report</span></div>
+            <div class="tree-row tree-row-output"><span class="tree-file">release/</span><span class="tree-note">Blinded .docx / .tex output</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: DETERMINISTIC SCIENTIFIC LINTER (NIGHT STUDY BAND)
+         ================================================================ -->
+    <section class="band band-dark" id="linter" aria-labelledby="linter-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="linter-heading">Catch desk-reject defects before reviewers do.</h2>
+          </div>
+          <p class="section-sub">
+            <code>skills/research-route/scripts/check.py</code> runs on the Python 3.11+ standard library with zero external packages. Select a real journal regression case to inspect its audit output.
+          </p>
+        </div>
+
+        <div class="linter-shell">
+          <div class="linter-scenarios" role="tablist" aria-orientation="vertical" aria-label="Scientific linter scenarios">
+            <button
+              class="scenario-btn"
+              id="scenario-tab-anachronism"
+              type="button"
+              role="tab"
+              data-scenario="anachronism"
+              aria-selected="true"
+              aria-controls="linter-panel"
+              tabindex="0"
+            >
+              <span class="scenario-code">QSS · Citation &amp; ORCID</span>
+              <strong>Anachronism &amp; invalid ORCID</strong>
+              <span>Catches a 2023 event cited to a 2020 paper, broken section refs, and a failed ISO 7064 check digit.</span>
+            </button>
+
+            <button
+              class="scenario-btn"
+              id="scenario-tab-abstract"
+              type="button"
+              role="tab"
+              data-scenario="abstract"
+              aria-selected="false"
+              aria-controls="linter-panel"
+              tabindex="-1"
+            >
+              <span class="scenario-code">RES · Paywalled Source</span>
+              <strong>Abstract-only interlocutor loophole</strong>
+              <span>Blocks verbatim quotes and page locators on unread paywalled books, plus the Josiah Carberry dummy ORCID.</span>
+            </button>
+
+            <button
+              class="scenario-btn"
+              id="scenario-tab-venue"
+              type="button"
+              role="tab"
+              data-scenario="venue"
+              aria-selected="false"
+              aria-controls="linter-panel"
+              tabindex="-1"
+            >
+              <span class="scenario-code">RIS · Venue Rules</span>
+              <strong>Venue caps &amp; internal script leaks</strong>
+              <span>Enforces all-inclusive word caps, title-keyword overlap bans, forbidden numbering, and leaked script filenames.</span>
+            </button>
+
+            <button
+              class="scenario-btn"
+              id="scenario-tab-clean"
+              type="button"
+              role="tab"
+              data-scenario="clean"
+              aria-selected="false"
+              aria-controls="linter-panel"
+              tabindex="-1"
+            >
+              <span class="scenario-code">EXPORT · Blind Submission</span>
+              <strong>Scrubbed DOCX passes submission gate</strong>
+              <span>Strips author disclosures and scrubs <code>docProps/core.xml</code> metadata cleanly via pandoc.</span>
+            </button>
+          </div>
+
+          <div
+            class="terminal-frame"
+            id="linter-panel"
+            role="tabpanel"
+            aria-labelledby="scenario-tab-anachronism"
+            tabindex="0"
+          >
+            <div class="terminal-bar">
+              <span class="terminal-title" id="term-title">check.py audit · QSS Citation &amp; ORCID</span>
+              <span class="terminal-status is-fail" id="term-status">3 ERRORS</span>
+            </div>
+
+            <div class="terminal-body" id="term-body"></div>
+
+            <div class="terminal-foot">
+              <span>stdlib only · optional --live DOI / Crossref retraction / ORCID API</span>
+              <span>unittest: 8/8 passing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: CLEAN-ROOM ADVERSARIAL REFEREE
+         ================================================================ -->
+    <section class="band" id="referee" aria-labelledby="referee-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="referee-heading">A referee with zero memory of your excuses.</h2>
+          </div>
+          <p class="section-sub">
+            Same-context self-reviews rationalize weak arguments. Research Route V3 spawns an isolated subagent with only the manuscript, venue rules, sources, bibliography, and analysis, deliberately excluding <code>BRIEF.md</code>.
+          </p>
+        </div>
+
+        <div class="referee-layout">
+          <div class="referee-pillars">
+            <article class="referee-pillar">
+              <h3>Missing canonical interlocutors</h3>
+              <p>Queries live scholarly indexes to expose blind spots caused by open-access streetlight bias, regional omissions, or unverified secondary attributions.</p>
+            </article>
+
+            <article class="referee-pillar">
+              <h3>Empirical &amp; analytical stress test</h3>
+              <p>Runs one targeted verification against data, scripts, or search strings when present and checks whether claims stay inside declared methodological bounds.</p>
+            </article>
+
+            <article class="referee-pillar">
+              <h3>Live journal desk-reject audit</h3>
+              <p>Checks the target journal's live submission rules (blinding, abstract caps, keyword overlap, citation style, reference depth) and separates local fixes from author escalations.</p>
+            </article>
+          </div>
+
+          <aside class="referee-dossier" aria-label="Sample clean-room REFEREE.md report excerpt">
+            <div class="dossier-head">
+              <span class="dossier-file">REFEREE.md</span>
+              <span class="dossier-verdict">Recommendation: Major Revision</span>
+            </div>
+
+            <div class="dossier-manifest">
+              <div class="manifest-row">
+                <span class="manifest-key is-in">MOUNTED</span>
+                <span class="manifest-val"><code>manuscript/paper.md</code> · <code>VENUE.json</code> · <code>SOURCES.md</code> · <code>library.bib</code></span>
+              </div>
+              <div class="manifest-row">
+                <span class="manifest-key is-out">EXCLUDED</span>
+                <span class="manifest-val"><code>BRIEF.md</code> · prior chat history · drafting rationalizations</span>
+              </div>
+            </div>
+
+            <div class="dossier-finding">
+              <div class="dossier-finding-tag">BLOCKING · Literature &amp; Access Integrity</div>
+              <p>
+                <strong>Section 3.2 anchors its central critique on <code>@fricker2007</code>, logged in <code>SOURCES.md</code> as <code>abstract_only</code>.</strong>
+                Rebutting a core interlocutor without full-text verification and omitting recent <em>RES</em> articles on institutional epistemic authority invites desk rejection.
+              </p>
+              <p class="dossier-fix">
+                <strong>Required fix:</strong> supply the full text before defending the quote on p. 155, or narrow Section 3.2 to verified open sources.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="journals-strip">
+          <span class="journals-label">Built from forensic peer-review audits across</span>
+          <div class="journals-list">
+            <span>Quantitative Science Studies</span>
+            <span>Revista Española de Sociología</span>
+            <span>Synthese</span>
+            <span>Revista Internacional de Sociología</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: INSTALL & POST-INSTALL QUICKSTART
+         ================================================================ -->
+    <section class="band" id="install" aria-labelledby="install-heading">
+      <div class="wrap">
+        <div class="install-box">
+          <div class="install-copy">
+            <h2 id="install-heading">Install once. Run across your coding agents.</h2>
+            <p>
+              Packaged under <code>skills/research-route/</code> for instant discovery in <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, and <strong>OpenCode</strong>, using only the Python 3.11+ standard library.
+            </p>
+            <a class="btn-secondary" href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">
+              View repository on GitHub
+            </a>
+          </div>
+
+          <div class="install-panel-wrap">
+            <div class="harness-tabs" role="tablist" aria-label="Installation method">
+              <button
+                class="harness-btn"
+                id="harness-tab-cli"
+                type="button"
+                role="tab"
+                data-harness="cli"
+                aria-selected="true"
+                aria-controls="install-panel"
+                tabindex="0"
+              >Project (skills.sh)</button>
+              <button
+                class="harness-btn"
+                id="harness-tab-global"
+                type="button"
+                role="tab"
+                data-harness="global"
+                aria-selected="false"
+                aria-controls="install-panel"
+                tabindex="-1"
+              >Global (-g)</button>
+              <button
+                class="harness-btn"
+                id="harness-tab-manual"
+                type="button"
+                role="tab"
+                data-harness="manual"
+                aria-selected="false"
+                aria-controls="install-panel"
+                tabindex="-1"
+              >Manual Symlink</button>
+            </div>
+
+            <div
+              class="code-card"
+              id="install-panel"
+              role="tabpanel"
+              aria-labelledby="harness-tab-cli"
+              tabindex="0"
+            >
+              <pre id="install-code">npx skills add nestorfernando3/research-route</pre>
+            </div>
+
+            <div class="install-actions-row">
+              <button class="btn-primary copy-code-btn" id="install-copy-btn" type="button">Copy command</button>
+              <span class="copy-feedback" id="install-copy-feedback" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quickstart-strip" aria-labelledby="quickstart-heading">
+          <div class="quickstart-head">
+            <h3 id="quickstart-heading">After installing: three-step CLI lifecycle</h3>
+            <p>Initialize outside the skill folder, audit drafts against live rules, and compile blinded submissions.</p>
+          </div>
+
+          <div class="quickstart-steps">
+            <div class="qs-step">
+              <span class="qs-label">1 · Initialize workspace</span>
+              <pre class="quickstart-code">python3 skills/research-route/scripts/check.py init ./my-paper \
+  --title "Working Title" --language en --mode guided</pre>
+            </div>
+            <div class="qs-step">
+              <span class="qs-label">2 · Run scientific &amp; live DOI audit</span>
+              <pre class="quickstart-code">python3 skills/research-route/scripts/check.py audit ./my-paper \
+  --mode draft --live</pre>
+            </div>
+            <div class="qs-step">
+              <span class="qs-label">3 · Export blinded DOCX &amp; TeX</span>
+              <pre class="quickstart-code">python3 skills/research-route/scripts/check.py export ./my-paper \
+  --blind --to docx,tex</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-mark logo-light" src="../assets/layers/logo/mark-square-transparent.png" alt="" width="28" height="28">
+        <img class="footer-mark logo-dark" src="../assets/layers/logo/mark-square-dark-transparent.png" alt="" width="28" height="28">
+        <span>Research Route V3 · Open-source academic paper skill</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/nestorfernando3/research-route/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
+        <a href="https://github.com/nestorfernando3/research-route/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+        <a href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills.sh</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

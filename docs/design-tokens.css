@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Research Route V3 — Design System Tokens
+   Aesthetic: Scholarly Precision Cartography
+   ========================================================================== */
+
+:root {
+  /* --- Brand & Accent Palette --- */
+  --rr-navy-950: #061121;
+  --rr-navy-900: #0A1D37;
+  --rr-navy-800: #132C4E;
+  --rr-navy-700: #1F406B;
+
+  --rr-teal-700: #13635E;
+  --rr-teal-600: #1B7F79;
+  --rr-teal-400: #34B8B0;
+  --rr-teal-100: #E6F4F3;
+
+  --rr-ochre-700: #B36E10;
+  --rr-ochre-600: #D98A1C;
+  --rr-ochre-400: #F0A83B;
+  --rr-ochre-100: #FDF3E3;
+
+  --rr-crimson-600: #C0392B;
+  --rr-crimson-100: #FDECEC;
+
+  /* --- Semantic Surfaces (Light / Editorial Paper) --- */
+  --rr-bg-canvas: #FAF8F4;
+  --rr-bg-surface: #FFFFFF;
+  --rr-bg-subtle: #F2EEE6;
+  --rr-bg-code: #F4F1EA;
+
+  /* --- Semantic Ink --- */
+  --rr-ink-primary: #0A1D37;
+  --rr-ink-secondary: #475569;
+  --rr-ink-muted: #556275;
+  --rr-ink-on-accent: #FFFFFF;
+
+  /* --- Borders & Hairlines --- */
+  --rr-border-hairline: #E4DFD5;
+  --rr-border-strong: #C7C0B3;
+  --rr-border-focus: #1B7F79;
+
+  /* --- Semantic Status --- */
+  --rr-accent-route: var(--rr-teal-600);
+  --rr-accent-route-text: var(--rr-teal-700);
+  --rr-accent-route-soft: var(--rr-teal-100);
+  --rr-accent-checkpoint: var(--rr-ochre-600);
+  --rr-accent-checkpoint-text: #8F5306;
+  --rr-accent-checkpoint-soft: var(--rr-ochre-100);
+  --rr-status-error: var(--rr-crimson-600);
+  --rr-status-error-soft: var(--rr-crimson-100);
+
+  /* --- Typography --- */
+  --rr-font-display: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --rr-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rr-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale (Major Third / Editorial Fluid) */
+  --rr-text-hero: clamp(2.75rem, 5vw, 4.25rem);
+  --rr-text-h1: clamp(2rem, 3.2vw, 2.75rem);
+  --rr-text-h2: clamp(1.5rem, 2.2vw, 1.875rem);
+  --rr-text-h3: 1.25rem;
+  --rr-text-lead: 1.125rem;
+  --rr-text-body: 1rem;
+  --rr-text-sm: 0.875rem;
+  --rr-text-xs: 0.75rem;
+
+  /* Line Heights & Tracking */
+  --rr-leading-tight: 1.08;
+  --rr-leading-snug: 1.25;
+  --rr-leading-normal: 1.62;
+  --rr-tracking-display: -0.025em;
+  --rr-tracking-eyebrow: 0.12em;
+
+  /* --- Spacing Scale (4px base) --- */
+  --rr-space-1: 0.25rem;
+  --rr-space-2: 0.5rem;
+  --rr-space-3: 0.75rem;
+  --rr-space-4: 1rem;
+  --rr-space-6: 1.5rem;
+  --rr-space-8: 2rem;
+  --rr-space-12: 3rem;
+  --rr-space-16: 4rem;
+  --rr-space-24: 6rem;
+
+  /* --- Layout & Container --- */
+  --rr-max-width: 75rem;       /* 1200px */
+  --rr-measure-prose: 42rem;   /* ~67ch scholarly reading column */
+
+  /* --- Radii --- */
+  --rr-radius-sm: 4px;
+  --rr-radius-md: 8px;
+  --rr-radius-lg: 14px;
+  --rr-radius-pill: 9999px;
+
+  /* --- Elevation (Quiet, Editorial Paper Shadows) --- */
+  --rr-shadow-card: 0 1px 2px rgba(10, 29, 55, 0.04), 0 8px 24px -12px rgba(10, 29, 55, 0.08);
+  --rr-shadow-elevated: 0 4px 12px rgba(10, 29, 55, 0.06), 0 20px 44px -16px rgba(10, 29, 55, 0.14);
+
+  /* --- Motion --- */
+  --rr-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --rr-duration-fast: 150ms;
+  --rr-duration-base: 260ms;
+  --rr-duration-slow: 480ms;
+}
+
+/* --- Dark Mode (Night Study) --- */
+[data-theme="dark"] {
+  --rr-bg-canvas: #081221;
+  --rr-bg-surface: #0E1B30;
+  --rr-bg-subtle: #142540;
+  --rr-bg-code: #0B1628;
+
+  --rr-ink-primary: #F5F2EB;
+  --rr-ink-secondary: #B4C2D4;
+  --rr-ink-muted: #8FA3BE;
+
+  --rr-border-hairline: #1D314F;
+  --rr-border-strong: #2B456B;
+  --rr-border-focus: #34B8B0;
+
+  --rr-accent-route: var(--rr-teal-400);
+  --rr-accent-route-text: var(--rr-teal-400);
+  --rr-accent-route-soft: rgba(52, 184, 176, 0.14);
+  --rr-accent-checkpoint: var(--rr-ochre-400);
+  --rr-accent-checkpoint-text: var(--rr-ochre-400);
+  --rr-accent-checkpoint-soft: rgba(240, 168, 59, 0.14);
+  --rr-status-error: #F06A5E;
+  --rr-status-error-soft: rgba(240, 106, 94, 0.14);
+
+  --rr-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  --rr-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.45), 0 24px 56px -16px rgba(0, 0, 0, 0.7);
+}

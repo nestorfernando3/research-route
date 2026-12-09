@@ -1,7 +1,7 @@
 # Research Route V3
 
 <p align="center">
-  <img src="assets/research-route-logo.png" alt="Research Route logo" width="720">
+  <img src="assets/research-route-banner.png" alt="Research Route V3 — Unscramble research into a publishable paper" width="840">
 </p>
 
 **Research Route V3** is a clean-slate, low-token academic paper skill for AI coding agents, designed to produce genuinely publishable papers without administrative bloat.
@@ -126,3 +126,7 @@ python3 skills/research-route/scripts/check.py --help
 - Research Route V3 does not guarantee peer-review acceptance, publication, or novelty.
 - It does not fabricate unread sources, page locators, empirical results, author names, affiliations, ORCIDs, grant numbers, or author approvals.
 - It does not bypass journal policies, paywalls, or the human author's intellectual and ethical responsibility.
+
+## Brand & Design System
+
+Brand guidelines, light/dark CSS tokens, and visual assets (`assets/research-route-logo.png`, `assets/research-route-mark.png`, `assets/research-route-banner.png`, `assets/research-route-hero.png`) are documented in [`docs/design-system.md`](docs/design-system.md) and [`docs/design-tokens.css`](docs/design-tokens.css).
