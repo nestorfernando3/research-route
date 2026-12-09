@@ -1,0 +1,105 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "site/**"
+      - "docs/design-tokens.css"
+      - "assets/layers/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble static site bundle
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, shutil, sys
+
+          root = pathlib.Path(".")
+          out = root / "_site"
+          if out.exists():
+              shutil.rmtree(out)
+          out.mkdir(parents=True)
+
+          # Copy site root files
+          for name in ("index.html", "styles.css", "app.js"):
+              shutil.copy2(root / "site" / name, out / name)
+
+          # Copy referenced design tokens & layered visual assets
+          (out / "docs").mkdir(parents=True)
+          shutil.copy2(root / "docs" / "design-tokens.css", out / "docs" / "design-tokens.css")
+
+          for rel in (
+              "assets/layers/banner/00-night-study-grid-bg.png",
+              "assets/layers/hero/00-background-grid.png",
+              "assets/layers/hero/01-chaos-threads.png",
+              "assets/layers/hero/01-chaos-threads-dark.png",
+              "assets/layers/hero/02-prism-route.png",
+              "assets/layers/hero/02-prism-route-dark.png",
+              "assets/layers/hero/03-manuscript-folios.png",
+              "assets/layers/hero/03-manuscript-folios-dark.png",
+              "assets/layers/logo/logo-emblem-transparent.png",
+              "assets/layers/logo/logo-emblem-dark-transparent.png",
+              "assets/layers/logo/mark-square-transparent.png",
+          ):
+              dest = out / rel
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(root / rel, dest)
+
+          # Rewrite parent-relative paths so the root Pages URL resolves every asset cleanly
+          html_path = out / "index.html"
+          html = html_path.read_text(encoding="utf-8")
+          html = html.replace("../docs/", "./docs/").replace("../assets/", "./assets/")
+          html_path.write_text(html, encoding="utf-8")
+
+          # Verify zero leftover parent-relative asset refs and all local refs exist
+          leftover = re.findall(r'\.\./(?:assets|docs)/[^"\'\s)]+', html)
+          if leftover:
+              print(f"ERROR: Unrewritten parent paths in _site/index.html: {leftover}", file=sys.stderr)
+              sys.exit(1)
+
+          local_refs = sorted(set(re.findall(r'\./(?:assets|docs)/[^"\'\s)]+', html)))
+          missing = [r for r in local_refs if not (out / r[2:]).is_file()]
+          if missing:
+              print(f"ERROR: Missing bundled assets: {missing}", file=sys.stderr)
+              sys.exit(1)
+
+          (out / ".nojekyll").write_text("", encoding="utf-8")
+          print(f"Bundled {len(local_refs)} verified assets into _site/")
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -55,14 +55,14 @@ Three deliberate voices — never mix decorative display scripts or generic syst
 
 | Role | Font Stack | Weight | Scale / Line-Height | Usage |
 |---|---|---|---|---|
-| **Display & Editorial** | `Newsreader`, `Source Serif 4`, Georgia | 500 / 600 (italic for emphasis) | `clamp(2.75rem, 5vw, 4.25rem)` / `1.08` | Hero headline, section titles, pull quotes, brand wordmark |
-| **Interface & Body** | `Inter`, system-ui | 400 / 500 / 600 | `1rem` (16px) / `1.62` | Body copy, navigation, buttons, feature cards |
-| **Technical / CLI** | `JetBrains Mono`, ui-monospace | 400 / 500 | `0.875rem` (14px) / `1.55` | `npx skills add`, `check.py`, `VENUE.json`, citekeys, ORCIDs |
+| **Display & Editorial** | `Marcellus`, Georgia | 400 (upright sculpted flared Roman; never faux-bold or italic) | `clamp(2.35rem, 3.7vw, 3.35rem)` / `1.08` | Hero headline, section titles, brand wordmark, journal mastheads |
+| **Interface & Body** | `Familjen Grotesk`, system-ui | 400 / 500 / 600 / 700 | `1rem` (16px) / `1.62` | Body copy, navigation, buttons, feature cards, tracked uppercase labels |
+| **Technical / CLI** | `JetBrains Mono`, ui-monospace | 400 / 500 / 600 | `0.875rem` (14px) / `1.55` | `npx skills add`, `check.py`, `VENUE.json`, citekeys, ORCIDs |
 
 ### Typographic Craft Rules
-- Keep Display headlines tight (`letter-spacing: -0.025em`) and limit hero copy to 1–2 short lines (e.g., *"Unscramble academic research into a publishable paper."*).
-- Use `tabular-nums` (`font-variant-numeric: tabular-nums`) on word counts, reference medians, and audit counters.
-- Eyebrow labels (`VERSION 3.0 · OPEN AGENT SKILL`) use `Inter` 12px uppercase with `0.12em` tracking in `--rr-accent-route`.
+- Keep Display headlines upright (`font-weight: 400`, `letter-spacing: -0.02em`), using calibrated teal ink (`--rr-accent-route-text`) rather than slanted italic accents for emphasis.
+- Use `tabular-nums` (`font-variant-numeric: tabular-nums`) on word counts, reference medians, and audit counters, and `font-variant-ligatures: none` on CLI/code elements.
+- Micro metadata labels (`MOUNTED`, `EXCLUDED`, journal provenance) use `Familjen Grotesk` / `JetBrains Mono` at `12px` uppercase with `0.08em–0.11em` tracking.
 
 ---
 
@@ -100,10 +100,9 @@ Three deliberate voices — never mix decorative display scripts or generic syst
 The landing page hero translates Research Route's core value proposition into a single immediate visual story:
 
 - **Left Zone (Copy & Install CTA — 5 columns):**
-  - Eyebrow: `RESEARCH ROUTE V3 · SKILLS.SH`
-  - Headline (`Newsreader` 64px): *Unscramble research into a publishable paper.*
-  - Lead (`Inter` 18px): Live journal guidelines, citation-graph depth, deterministic scientific linting, and a clean-room referee pass — in 6 files instead of 115.
-  - Actions: Primary install pill (`npx skills add nestorfernando3/research-route`) + secondary link to GitHub / documentation.
+  - Headline (`Marcellus` 56px upright): Unscramble research into a publishable paper.
+  - Lead (`Familjen Grotesk` 16px): Live journal rules, citation-graph depth, deterministic scientific linting, and an isolated clean-room referee pass for Claude Code, Codex, Antigravity, and OpenCode.
+  - Actions: Primary install pill (`npx skills add nestorfernando3/research-route`) + secondary link to `#workflow`.
 - **Right / Full-Bleed Visual Zone (`assets/research-route-hero.png` — 7 columns or full-bleed split):**
   - Visual narrative flowing left → right: **tangled academic chaos** (overlapping citation strings, scattered archival fragments, rough margin marks) passes through a **precision teal-and-navy calibration route** and **unscrambles** into crisp, serene, publication-ready folios anchored by warm ochre checkpoint nodes.
   - Subtle parallax / scroll motion (`cubic-bezier(0.22, 1, 0.36, 1)`) keeps foreground manuscript sheets calm and authoritative — zero bouncy gimmicks.
@@ -114,10 +113,13 @@ All three brand visuals are decomposed into true RGBA transparent PNG layers rea
 
 | Group | Layer File | Size | Alpha | Role |
 |---|---|---|---|---|
-| **Hero** | `assets/layers/hero/00-background-grid.png` | `1344×756` | Opaque | Warm archival ivory `#FAF8F4` grid base plate |
-| **Hero** | `assets/layers/hero/01-chaos-threads.png` | `1344×756` | RGBA | Left tangled index cards, citation threads, scatter plot & brackets |
-| **Hero** | `assets/layers/hero/02-prism-route.png` | `1344×756` | RGBA | Translucent center glass prism, teal route, 3 ochre checkpoints & 5 branches |
-| **Hero** | `assets/layers/hero/03-manuscript-folios.png` | `1344×756` | RGBA | Right aligned manuscript folios, soft shadows & verified teal seal |
+| **Hero (Light)** | `assets/layers/hero/00-background-grid.png` | `1344×756` | Opaque | Warm archival ivory `#FAF8F4` grid base plate |
+| **Hero (Light)** | `assets/layers/hero/01-chaos-threads.png` | `1344×756` | RGBA | Left tangled index cards, citation threads, scatter plot & brackets |
+| **Hero (Light)** | `assets/layers/hero/02-prism-route.png` | `1344×756` | RGBA | Translucent center glass prism, teal route, 3 ochre checkpoints & 5 branches |
+| **Hero (Light)** | `assets/layers/hero/03-manuscript-folios.png` | `1344×756` | RGBA | Right aligned manuscript folios, soft shadows & verified teal seal |
+| **Hero (Dark)** | `assets/layers/hero/01-chaos-threads-dark.png` | `1344×756` | RGBA | Pixel-aligned Night Study left chaos plane (`25.1%` centroid) |
+| **Hero (Dark)** | `assets/layers/hero/02-prism-route-dark.png` | `1344×756` | RGBA | Pixel-aligned Night Study center prism plane (`50%` centroid) |
+| **Hero (Dark)** | `assets/layers/hero/03-manuscript-folios-dark.png` | `1344×756` | RGBA | Pixel-aligned Night Study right folios plane (`79.9%` centroid) |
 | **Banner** | `assets/layers/banner/00-night-study-grid-bg.png` | `1344×756` | Opaque | Midnight Ink `#0A1D37` architectural grid + radial teal glow |
 | **Banner** | `assets/layers/banner/01-blueprint-unscramble.png` | `1344×756` | RGBA | Dark-mode blueprint unscramble illustration (right side) |
 | **Logo** | `assets/layers/logo/logo-full-transparent.png` | `1209×268` | RGBA | Light-surface horizontal lockup |
@@ -149,6 +151,6 @@ All three brand visuals are decomposed into true RGBA transparent PNG layers rea
 
 ## 7. Accessibility & Motion Hygiene
 
-- **Contrast:** All text tokens meet or exceed WCAG 2.1 AA (`#0A1D37` on `#FAF8F4` = **16.1:1**; `#1B7F79` on `#FAF8F4` = **4.7:1** for UI/large text, use `#13635E` for small body links at **6.8:1**).
+- **Contrast:** All text tokens meet or exceed WCAG 2.1 AA (`#0A1D37` on `#FAF8F4` = **16.1:1**; `#13635E` on `#FAF8F4` = **6.8:1**; Night Study `#061121` via `--rr-ink-on-route` on `#34B8B0` = **7.9:1** and via `--rr-ink-on-error` on `#F06A5E` = **6.4:1**).
 - **Reduced Motion:** Wrap all hero transitions and node pulses in `@media (prefers-reduced-motion: reduce)` so the experience remains instantaneously legible.
 - **Zero Visual Bloat:** Never use stock 3D glossy blobs, neon purple-pink gradients, or fake dashboard chrome. Every line on the page must carry scholarly or structural meaning.

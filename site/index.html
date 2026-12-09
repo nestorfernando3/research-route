@@ -6,7 +6,7 @@
   <title>Research Route V3 — Unscramble Research into a Publishable Paper</title>
   <meta name="description" content="Clean-slate, low-token academic paper skill for Claude Code, Codex, Antigravity, and OpenCode: live journal guidelines, citation-graph depth, deterministic scientific linting, and a clean-room referee pass.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://github.com/nestorfernando3/research-route">
+  <meta property="og:url" content="https://nestorfernando3.github.io/research-route/">
   <meta property="og:title" content="Research Route V3 — Unscramble Research into a Publishable Paper">
   <meta property="og:description" content="Live journal rules, citation-graph grounding, deterministic scientific linting, and an isolated clean-room referee pass in 6 transparent project files.">
   <meta property="og:image" content="https://raw.githubusercontent.com/nestorfernando3/research-route/main/assets/research-route-banner.png">
@@ -15,9 +15,20 @@
   <meta name="twitter:description" content="Unscramble research into a publishable paper. Six core files, deterministic scientific linting, and a clean-room referee pass.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/nestorfernando3/research-route/main/assets/research-route-banner.png">
   <link rel="icon" type="image/png" href="../assets/layers/logo/mark-square-transparent.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("rr-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.add("rr-no-transition");
+      } catch (_) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../docs/design-tokens.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -46,16 +57,21 @@
           id="theme-toggle"
           type="button"
           aria-pressed="false"
-          aria-label="Switch to Night Study dark theme"
+          aria-label="Theme: Light (Paper). Switch to Dark (Night Study)"
         >
-          <svg class="theme-icon icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="theme-icon icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <span id="theme-label">Paper</span>
+          <span class="theme-opt is-light">
+            <svg class="theme-icon icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span>Light</span>
+          </span>
+          <span class="theme-opt is-dark">
+            <svg class="theme-icon icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span>Dark</span>
+          </span>
         </button>
         <a class="btn-primary nav-install-cta" href="#install">Install Skill</a>
         <button
@@ -81,11 +97,14 @@
         <a href="#workflow">Workflow</a>
         <a href="#linter">Linter</a>
         <a href="#referee">Referee</a>
-        <a href="#install">Install</a>
-        <a href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">
+          GitHub Repository <span class="ext-icon" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a class="btn-primary mobile-drawer-cta" href="#install">Install Skill</a>
       </div>
     </nav>
   </header>
+  <div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden aria-hidden="true"></div>
 
   <main id="main-content">
     <!-- ================================================================
@@ -99,7 +118,7 @@
             <div class="hero-header-grid">
               <div data-enter="1">
                 <h1 class="hero-title" id="hero-heading">
-                  Unscramble research into a <em>publishable paper.</em>
+                  Unscramble research into a <span class="hero-accent">publishable paper.</span>
                 </h1>
               </div>
 
@@ -327,18 +346,18 @@
             tabindex="0"
           ></div>
 
-          <div class="workspace-tree" aria-label="Project workspace files created by check.py init">
+          <div class="workspace-tree" aria-label="Project workspace lifecycle files">
             <div class="tree-header">
-              <span>check.py init &lt;root&gt;</span>
-              <span class="tree-badge">6 core files + release/</span>
+              <span>Workspace lifecycle</span>
+              <span class="tree-badge">5 init + 2 generated</span>
             </div>
             <div class="tree-row"><span class="tree-file">BRIEF.md</span><span class="tree-note">Question, thesis, refutation condition</span></div>
             <div class="tree-row"><span class="tree-file">VENUE.json</span><span class="tree-note">Live official journal caps</span></div>
             <div class="tree-row"><span class="tree-file">SOURCES.md</span><span class="tree-note">Access levels &amp; verified quotes</span></div>
             <div class="tree-row"><span class="tree-file">library.bib</span><span class="tree-note">1:1 BibTeX citations</span></div>
             <div class="tree-row"><span class="tree-file">manuscript/paper.md</span><span class="tree-note">Living manuscript draft</span></div>
-            <div class="tree-row"><span class="tree-file">REFEREE.md</span><span class="tree-note">Clean-room audit report</span></div>
-            <div class="tree-row tree-row-output"><span class="tree-file">release/</span><span class="tree-note">Blinded .docx / .tex output</span></div>
+            <div class="tree-row tree-row-output"><span class="tree-file">REFEREE.md</span><span class="tree-note">Clean-room audit · referee pass</span></div>
+            <div class="tree-row"><span class="tree-file">release/</span><span class="tree-note">Blinded .docx / .tex · on export</span></div>
           </div>
         </div>
       </div>
@@ -354,7 +373,7 @@
             <h2 class="section-title" id="linter-heading">Catch desk-reject defects before reviewers do.</h2>
           </div>
           <p class="section-sub">
-            <code>skills/research-route/scripts/check.py</code> runs on the Python 3.11+ standard library with zero external packages. Select a real journal regression case to inspect its audit output.
+            <code>check.py</code> runs on the Python 3.11+ standard library with zero external packages. Select a real regression case from <em>Quantitative Science Studies</em> (QSS), <em>Revista Española de Sociología</em> (RES), or <em>Revista Internacional de Sociología</em> (RIS).
           </p>
         </div>
 
@@ -370,9 +389,9 @@
               aria-controls="linter-panel"
               tabindex="0"
             >
-              <span class="scenario-code">QSS · Citation &amp; ORCID</span>
+              <span class="scenario-code"><abbr title="Quantitative Science Studies">QSS</abbr> · Citation &amp; ORCID</span>
               <strong>Anachronism &amp; invalid ORCID</strong>
-              <span>Catches a 2023 event cited to a 2020 paper, broken section refs, and a failed ISO 7064 check digit.</span>
+              <span class="scenario-desc">Catches a 2023 event cited to a 2020 paper, broken section refs, and a failed ISO 7064 check digit.</span>
             </button>
 
             <button
@@ -385,9 +404,9 @@
               aria-controls="linter-panel"
               tabindex="-1"
             >
-              <span class="scenario-code">RES · Paywalled Source</span>
+              <span class="scenario-code"><abbr title="Revista Española de Sociología">RES</abbr> · Paywalled Source</span>
               <strong>Abstract-only interlocutor loophole</strong>
-              <span>Blocks verbatim quotes and page locators on unread paywalled books, plus the Josiah Carberry dummy ORCID.</span>
+              <span class="scenario-desc">Blocks verbatim quotes and page locators on unread paywalled books, plus the Josiah Carberry dummy ORCID.</span>
             </button>
 
             <button
@@ -400,9 +419,9 @@
               aria-controls="linter-panel"
               tabindex="-1"
             >
-              <span class="scenario-code">RIS · Venue Rules</span>
+              <span class="scenario-code"><abbr title="Revista Internacional de Sociología">RIS</abbr> · Venue Rules</span>
               <strong>Venue caps &amp; internal script leaks</strong>
-              <span>Enforces all-inclusive word caps, title-keyword overlap bans, forbidden numbering, and leaked script filenames.</span>
+              <span class="scenario-desc">Enforces all-inclusive word caps, title-keyword overlap bans, forbidden numbering, and leaked script filenames.</span>
             </button>
 
             <button
@@ -417,7 +436,7 @@
             >
               <span class="scenario-code">EXPORT · Blind Submission</span>
               <strong>Scrubbed DOCX passes submission gate</strong>
-              <span>Strips author disclosures and scrubs <code>docProps/core.xml</code> metadata cleanly via pandoc.</span>
+              <span class="scenario-desc">Strips author disclosures and scrubs <code>docProps/core.xml</code> metadata cleanly via pandoc.</span>
             </button>
           </div>
 
@@ -494,13 +513,13 @@
             </div>
 
             <div class="dossier-finding">
-              <div class="dossier-finding-tag">BLOCKING · Literature &amp; Access Integrity</div>
+              <div class="dossier-finding-tag">BLOCKING · Canonical Interlocutors &amp; Scope (Synthese)</div>
               <p>
-                <strong>Section 3.2 anchors its central critique on <code>@fricker2007</code>, logged in <code>SOURCES.md</code> as <code>abstract_only</code>.</strong>
-                Rebutting a core interlocutor without full-text verification and omitting recent <em>RES</em> articles on institutional epistemic authority invites desk rejection.
+                <strong>Section 4 defends an inferentialist account of model explanation without engaging Woodward (2003) or Bokulich (2011), and infers causal necessity from two illustrative toy models.</strong>
+                Omitting the central interventionist counterexamples and overstating scope beyond declared model bounds invites desk rejection.
               </p>
               <p class="dossier-fix">
-                <strong>Required fix:</strong> supply the full text before defending the quote on p. 155, or narrow Section 3.2 to verified open sources.
+                <strong>Required fix:</strong> engage interventionist counterarguments directly in Section 4.2, verify full-text claims against recent <em>Synthese</em> debates on non-causal explanation, and narrow necessity to structural sufficiency.
               </p>
             </div>
           </aside>
@@ -527,10 +546,13 @@
           <div class="install-copy">
             <h2 id="install-heading">Install once. Run across your coding agents.</h2>
             <p>
-              Packaged under <code>skills/research-route/</code> for instant discovery in <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, and <strong>OpenCode</strong>, using only the Python 3.11+ standard library.
+              Packaged under <code>skills/research-route/</code> for instant discovery in <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, and <strong>OpenCode</strong>, using only the Python 3.11+ standard library (plus optional <code>pandoc</code> for <code>.docx</code> / <code>.tex</code> export).
+            </p>
+            <p class="install-limits">
+              Local files only. Never fabricates unread sources, page locators, ORCIDs, or author approvals — and never guarantees peer-review acceptance.
             </p>
             <a class="btn-secondary" href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">
-              View repository on GitHub
+              View repository on GitHub <span class="ext-icon" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
 
@@ -578,6 +600,11 @@
               <pre id="install-code">npx skills add nestorfernando3/research-route</pre>
             </div>
 
+            <p class="manual-paths-note" id="manual-paths-note" hidden>
+              Symlinks <code>~/.agents/skills</code> by default. For Claude Code (<code>~/.claude/skills</code>), Codex (<code>~/.codex/skills</code>), Antigravity (<code>~/.gemini/config/skills</code>), or OpenCode (<code>~/.config/opencode/skills</code>), see the
+              <a href="https://github.com/nestorfernando3/research-route#manual-clone--symlink" target="_blank" rel="noopener noreferrer">Manual Clone &amp; Symlink guide <span class="ext-icon" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>.
+            </p>
+
             <div class="install-actions-row">
               <button class="btn-primary copy-code-btn" id="install-copy-btn" type="button">Copy command</button>
               <span class="copy-feedback" id="install-copy-feedback" aria-live="polite"></span>
@@ -587,25 +614,47 @@
 
         <div class="quickstart-strip" aria-labelledby="quickstart-heading">
           <div class="quickstart-head">
-            <h3 id="quickstart-heading">After installing: three-step CLI lifecycle</h3>
-            <p>Initialize outside the skill folder, audit drafts against live rules, and compile blinded submissions.</p>
+            <h3 id="quickstart-heading">After installing: start in your agent or run check.py</h3>
+            <p>Prompt your agent directly, or run <code>&lt;skill-dir&gt;/scripts/check.py</code> manually (<code>.agents/skills/research-route</code> for project installs; <code>~/.agents/skills/research-route</code> for <code class="code-flag">-g</code>).</p>
+          </div>
+
+          <div class="agent-prompt-row">
+            <div class="agent-prompt-meta">
+              <span class="qs-label qs-label-agent">Start in your coding agent</span>
+              <span class="agent-prompt-hint">Launches the interactive pace selector and invokes <code>check.py</code> automatically.</span>
+            </div>
+            <div class="qs-code-wrap">
+              <pre class="quickstart-code agent-prompt-code" id="agent-prompt-code">Use Research Route to start a guided paper on [topic] targeting [journal] in ./my-paper.</pre>
+              <button
+                class="qs-copy-btn"
+                type="button"
+                data-copy-target="agent-prompt-code"
+                aria-label="Copy sample agent prompt"
+              >Copy</button>
+            </div>
           </div>
 
           <div class="quickstart-steps">
             <div class="qs-step">
               <span class="qs-label">1 · Initialize workspace</span>
-              <pre class="quickstart-code">python3 skills/research-route/scripts/check.py init ./my-paper \
-  --title "Working Title" --language en --mode guided</pre>
+              <div class="qs-code-wrap">
+                <pre class="quickstart-code" id="qs-cmd-1">python3 &lt;skill-dir&gt;/scripts/check.py init ./my-paper --title "Working Title" --language en --mode guided</pre>
+                <button class="qs-copy-btn" type="button" data-copy-target="qs-cmd-1" aria-label="Copy initialize workspace command">Copy</button>
+              </div>
             </div>
             <div class="qs-step">
-              <span class="qs-label">2 · Run scientific &amp; live DOI audit</span>
-              <pre class="quickstart-code">python3 skills/research-route/scripts/check.py audit ./my-paper \
-  --mode draft --live</pre>
+              <span class="qs-label">2 · Scientific &amp; live DOI audit</span>
+              <div class="qs-code-wrap">
+                <pre class="quickstart-code" id="qs-cmd-2">python3 &lt;skill-dir&gt;/scripts/check.py audit ./my-paper --mode draft --live</pre>
+                <button class="qs-copy-btn" type="button" data-copy-target="qs-cmd-2" aria-label="Copy scientific and live DOI audit command">Copy</button>
+              </div>
             </div>
             <div class="qs-step">
-              <span class="qs-label">3 · Export blinded DOCX &amp; TeX</span>
-              <pre class="quickstart-code">python3 skills/research-route/scripts/check.py export ./my-paper \
-  --blind --to docx,tex</pre>
+              <span class="qs-label">3 · Blinded DOCX &amp; TeX (pandoc)</span>
+              <div class="qs-code-wrap">
+                <pre class="quickstart-code" id="qs-cmd-3">python3 &lt;skill-dir&gt;/scripts/check.py export ./my-paper --blind --to docx,tex</pre>
+                <button class="qs-copy-btn" type="button" data-copy-target="qs-cmd-3" aria-label="Copy blinded DOCX and TeX export command">Copy</button>
+              </div>
             </div>
           </div>
         </div>
@@ -616,15 +665,23 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img class="footer-mark logo-light" src="../assets/layers/logo/mark-square-transparent.png" alt="" width="28" height="28">
-        <img class="footer-mark logo-dark" src="../assets/layers/logo/mark-square-dark-transparent.png" alt="" width="28" height="28">
+        <img class="footer-mark logo-light" src="../assets/layers/logo/logo-emblem-transparent.png" alt="" width="55" height="20">
+        <img class="footer-mark logo-dark" src="../assets/layers/logo/logo-emblem-dark-transparent.png" alt="" width="55" height="20">
         <span>Research Route V3 · Open-source academic paper skill</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/nestorfernando3/research-route/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
-        <a href="https://github.com/nestorfernando3/research-route/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
-        <a href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills.sh</a>
+        <a href="https://github.com/nestorfernando3/research-route/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+          Documentation <span class="ext-icon" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href="https://github.com/nestorfernando3/research-route/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
+          Changelog <span class="ext-icon" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href="https://github.com/nestorfernando3/research-route" target="_blank" rel="noopener noreferrer">
+          GitHub <span class="ext-icon" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">
+          skills.sh <span class="ext-icon" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
     </div>
   </footer>

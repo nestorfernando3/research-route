@@ -34,6 +34,8 @@
   --rr-ink-secondary: #475569;
   --rr-ink-muted: #556275;
   --rr-ink-on-accent: #FFFFFF;
+  --rr-ink-on-route: #FFFFFF;
+  --rr-ink-on-error: #FFFFFF;
 
   /* --- Borders & Hairlines --- */
   --rr-border-hairline: #E4DFD5;
@@ -50,15 +52,15 @@
   --rr-status-error: var(--rr-crimson-600);
   --rr-status-error-soft: var(--rr-crimson-100);
 
-  /* --- Typography --- */
-  --rr-font-display: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
-  --rr-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* --- Typography (Sculpted Flared Display + Early Grotesque + Mono) --- */
+  --rr-font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --rr-font-sans: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --rr-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type Scale (Major Third / Editorial Fluid) */
-  --rr-text-hero: clamp(2.75rem, 5vw, 4.25rem);
-  --rr-text-h1: clamp(2rem, 3.2vw, 2.75rem);
-  --rr-text-h2: clamp(1.5rem, 2.2vw, 1.875rem);
+  --rr-text-hero: clamp(2.35rem, 3.7vw, 3.35rem);
+  --rr-text-h1: clamp(1.95rem, 3.1vw, 2.65rem);
+  --rr-text-h2: clamp(1.45rem, 2.15vw, 1.85rem);
   --rr-text-h3: 1.25rem;
   --rr-text-lead: 1.125rem;
   --rr-text-body: 1rem;
@@ -69,8 +71,8 @@
   --rr-leading-tight: 1.08;
   --rr-leading-snug: 1.25;
   --rr-leading-normal: 1.62;
-  --rr-tracking-display: -0.025em;
-  --rr-tracking-eyebrow: 0.12em;
+  --rr-tracking-display: -0.02em;
+  --rr-tracking-eyebrow: 0.11em;
 
   /* --- Spacing Scale (4px base) --- */
   --rr-space-1: 0.25rem;
@@ -114,6 +116,8 @@
   --rr-ink-primary: #F5F2EB;
   --rr-ink-secondary: #B4C2D4;
   --rr-ink-muted: #8FA3BE;
+  --rr-ink-on-route: #061121;
+  --rr-ink-on-error: #061121;
 
   --rr-border-hairline: #1D314F;
   --rr-border-strong: #2B456B;
